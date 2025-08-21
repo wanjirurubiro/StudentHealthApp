@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+
+{% block title %}Profile Settings - NutriStudent{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="d-flex align-items-center mb-4">
+                <i data-feather="settings" class="text-primary me-3" style="width: 32px; height: 32px;"></i>
+                <h1 class="mb-0">Profile Settings</h1>
+            </div>
+
+            <div class="card shadow">
+                <div class="card-body p-4">
+                    <div class="alert alert-info">
+                        <i data-feather="info" class="me-2"></i>
+                        Complete your profile to get more personalized recommendations. 
+                        All fields are optional but help us provide better advice.
+                    </div>
+
+                    <form method="POST">
+                        {{ form.hidden_tag() }}
+                        
+                        <!-- Basic Information Section -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="text-primary border-bottom pb-2 mb-3">
+                                    <i data-feather="user" class="me-2"></i>Basic Information
+                                </h5>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    {{ form.age.label(class="form-label") }}
+                                    {{ form.age(class="form-control") }}
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    {{ form.gender.label(class="form-label") }}
+                                    {{ form.gender(class="form-select") }}
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    {{ form.activity_level.label(class="form-label") }}
+                                    {{ form.activity_level(class="form-select") }}
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    {{ form.height.label(class="form-label") }}
+                                    {{ form.height(class="form-control") }}
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    {{ form.weight.label(class="form-label") }}
+                                    {{ form.weight(class="form-control") }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Student Information Section -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="text-primary border-bottom pb-2 mb-3">
+                                    <i data-feather="book" class="me-2"></i>Student Information
+                                </h5>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    {{ form.university.label(class="form-label") }}
+                                    {{ form.university(class="form-control") }}
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    {{ form.year_of_study.label(class="form-label") }}
+                                    {{ form.year_of_study(class="form-select") }}
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    {{ form.budget_range.label(class="form-label") }}
+                                    {{ form.budget_range(class="form-select") }}
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    {{ form.cooking_experience.label(class="form-label") }}
+                                    {{ form.cooking_experience(class="form-select") }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dietary Information Section -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="text-primary border-bottom pb-2 mb-3">
+                                    <i data-feather="coffee" class="me-2"></i>Dietary Information
+                                </h5>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    {{ form.dietary_restrictions.label(class="form-label") }}
+                                    {{ form.dietary_restrictions(class="form-control", rows="4") }}
+                                    <div class="form-text">{{ form.dietary_restrictions.description }}</div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    {{ form.allergies.label(class="form-label") }}
+                                    {{ form.allergies(class="form-control", rows="4") }}
+                                    <div class="form-text">{{ form.allergies.description }}</div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    {{ form.health_goals.label(class="form-label") }}
+                                    {{ form.health_goals(class="form-control", rows="4") }}
+                                    <div class="form-text">{{ form.health_goals.description }}</div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    {{ form.preferred_cuisines.label(class="form-label") }}
+                                    {{ form.preferred_cuisines(class="form-control", rows="4") }}
+                                    <div class="form-text">{{ form.preferred_cuisines.description }}</div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    {{ form.meal_frequency.label(class="form-label") }}
+                                    {{ form.meal_frequency(class="form-control") }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="d-flex gap-3">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i data-feather="save" class="me-2"></i>Save Profile
+                                    </button>
+                                    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+                                        <i data-feather="arrow-left" class="me-2"></i>Back to Dashboard
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

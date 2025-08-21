@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+
+{% block title %}History & Favorites - NutriStudent{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex align-items-center">
+                <i data-feather="bookmark" class="text-primary me-3" style="width: 32px; height: 32px;"></i>
+                <div>
+                    <h1 class="mb-1">History & Favorites</h1>
+                    <p class="text-muted mb-0">Review your past recommendations and saved favorites</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <ul class="nav nav-tabs" id="historyTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="favorites-tab" data-bs-toggle="tab" data-bs-target="#favorites" type="button">
+                        <i data-feather="heart" class="me-2" style="width: 16px; height: 16px;"></i>
+                        Favorites ({{ favorites|length }})
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="all-recommendations-tab" data-bs-toggle="tab" data-bs-target="#all-recommendations" type="button">
+                        <i data-feather="archive" class="me-2" style="width: 16px; height: 16px;"></i>
+                        All Recommendations ({{ recommendations|length }})
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Tab Content -->
+    <div class="tab-content" id="historyTabsContent">
+        <!-- Favorites Tab -->
+        <div class="tab-pane fade show active" id="favorites" role="tabpanel">
+            {% if favorites %}
+                <div class="row g-4">
+                    {% for recommendation in favorites %}
+                    <div class="col-lg-6">
+                        <div class="card h-100 border-success shadow-sm">
+                            <div class="card-body p-4">
+                                <div class="d-flex align-items-start justify-content-between mb-3">
+                                    <h5 class="card-title mb-0">
+                                        <i data-feather="heart" class="text-success me-2" style="width: 20px; height: 20px;"></i>
+                                        {{ recommendation.title }}
+                                    </h5>
+                                    <span class="badge bg-{{ 'danger' if recommendation.priority == 'high' else 'warning' if recommendation.priority == 'medium' else 'secondary' }}">
+                                        {{ recommendation.priority.title() }}
+                                    </span>
+                                </div>
+                                
+                                <div class="card-text mb-3" style="white-space: pre-line;">{{ recommendation.content }}</div>
+                                
+                                {% if recommendation.tags %}
+                                    {% set tags = recommendation.tags | from_json %}
+                                    <div class="mb-3">
+                                        {% for tag in tags %}
+                                            <span class="badge bg-secondary me-1">#{{ tag }}</span>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                                
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <small class="text-muted">
+                                        <i data-feather="clock" style="width: 14px; height: 14px;" class="me-1"></i>
+                                        {{ recommendation.created_at.strftime('%B %d, %Y') }}
+                                    </small>
+                                    <form method="POST" action="{{ url_for('toggle_favorite', recommendation_id=recommendation.id) }}" class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                                            <i data-feather="heart" style="width: 16px; height: 16px;" class="me-1"></i>
+                                            Remove
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="text-center py-5">
+                    <i data-feather="heart" class="text-muted mb-3" style="width: 64px; height: 64px;"></i>
+                    <h4 class="text-muted">No Favorites Yet</h4>
+                    <p class="text-muted mb-4">Save recommendations you find helpful by clicking the heart icon.</p>
+                    <a href="{{ url_for('recommendations') }}" class="btn btn-primary">
+                        <i data-feather="zap" class="me-2"></i>Get Recommendations
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+        
+        <!-- All Recommendations Tab -->
+        <div class="tab-pane fade" id="all-recommendations" role="tabpanel">
+            {% if recommendations %}
+                <!-- Filter Options -->
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <select class="form-select" id="typeFilter">
+                            <option value="">All Types</option>
+                            <option value="nutrition">General Nutrition</option>
+                            <option value="meal_planning">Meal Planning</option>
+                            <option value="budget_eating">Budget-Friendly Eating</option>
+                            <option value="quick_meals">Quick & Easy Meals</option>
+                            <option value="healthy_snacks">Healthy Snacks</option>
+                            <option value="cooking_tips">Cooking Tips</option>
+                            <option value="exercise_nutrition">Exercise & Nutrition</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <select class="form-select" id="priorityFilter">
+                            <option value="">All Priorities</option>
+                            <option value="high">High Priority</option>
+                            <option value="medium">Medium Priority</option>
+                            <option value="low">Low Priority</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row g-4" id="recommendationsGrid">
+                    {% for recommendation in recommendations %}
+                    <div class="col-lg-6 recommendation-item" 
+                         data-type="{{ recommendation.recommendation_type }}" 
+                         data-priority="{{ recommendation.priority }}">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body p-4">
+                                <div class="d-flex align-items-start justify-content-between mb-3">
+                                    <h5 class="card-title mb-0">{{ recommendation.title }}</h5>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="badge bg-{{ 'danger' if recommendation.priority == 'high' else 'warning' if recommendation.priority == 'medium' else 'secondary' }}">
+                                            {{ recommendation.priority.title() }}
+                                        </span>
+                                        {% if recommendation in favorites %}
+                                            <i data-feather="heart" class="text-success" style="width: 16px; height: 16px;"></i>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-2">
+                                    <span class="badge bg-primary">{{ recommendation.recommendation_type.replace('_', ' ').title() }}</span>
+                                </div>
+                                
+                                <div class="card-text mb-3" style="white-space: pre-line;">
+                                    {{ recommendation.content[:200] }}{% if recommendation.content|length > 200 %}...{% endif %}
+                                </div>
+                                
+                                {% if recommendation.tags %}
+                                    {% set tags = recommendation.tags | from_json %}
+                                    <div class="mb-3">
+                                        {% for tag in tags %}
+                                            <span class="badge bg-secondary me-1">#{{ tag }}</span>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                                
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <small class="text-muted">
+                                        <i data-feather="clock" style="width: 14px; height: 14px;" class="me-1"></i>
+                                        {{ recommendation.created_at.strftime('%B %d, %Y') }}
+                                    </small>
+                                    <form method="POST" action="{{ url_for('toggle_favorite', recommendation_id=recommendation.id) }}" class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-outline-primary">
+                                            <i data-feather="heart" style="width: 16px; height: 16px;" class="me-1"></i>
+                                            {{ 'Remove' if recommendation in favorites else 'Save' }}
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="text-center py-5">
+                    <i data-feather="archive" class="text-muted mb-3" style="width: 64px; height: 64px;"></i>
+                    <h4 class="text-muted">No Recommendations Yet</h4>
+                    <p class="text-muted mb-4">Get started by requesting your first personalized recommendations.</p>
+                    <a href="{{ url_for('recommendations') }}" class="btn btn-primary">
+                        <i data-feather="zap" class="me-2"></i>Get Recommendations
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const typeFilter = document.getElementById('typeFilter');
+    const priorityFilter = document.getElementById('priorityFilter');
+    const recommendationsGrid = document.getElementById('recommendationsGrid');
+    
+    if (typeFilter && priorityFilter && recommendationsGrid) {
+        function filterRecommendations() {
+            const typeValue = typeFilter.value.toLowerCase();
+            const priorityValue = priorityFilter.value.toLowerCase();
+            const items = recommendationsGrid.querySelectorAll('.recommendation-item');
+            
+            items.forEach(item => {
+                const itemType = item.dataset.type.toLowerCase();
+                const itemPriority = item.dataset.priority.toLowerCase();
+                
+                const typeMatch = !typeValue || itemType === typeValue;
+                const priorityMatch = !priorityValue || itemPriority === priorityValue;
+                
+                if (typeMatch && priorityMatch) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+        
+        typeFilter.addEventListener('change', filterRecommendations);
+        priorityFilter.addEventListener('change', filterRecommendations);
+    }
+});
+</script>
+{% endblock %}

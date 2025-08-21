@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - NutriStudent{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Welcome Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <h1 class="mb-1">Welcome back, {{ current_user.username }}!</h1>
+                    <p class="text-muted mb-0">Here's your personalized health and nutrition dashboard</p>
+                </div>
+                <div class="text-end">
+                    <i data-feather="heart" class="text-primary" style="width: 48px; height: 48px;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Completion Alert -->
+    {% if not profile_complete %}
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="alert alert-warning">
+                <div class="d-flex align-items-center">
+                    <i data-feather="alert-triangle" class="me-3"></i>
+                    <div class="flex-grow-1">
+                        <h6 class="mb-1">Complete Your Profile</h6>
+                        <p class="mb-2">Complete your profile to get more personalized recommendations tailored to your needs.</p>
+                        <a href="{{ url_for('profile') }}" class="btn btn-warning btn-sm">
+                            <i data-feather="user" class="me-1"></i>Complete Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Quick Stats -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <i data-feather="zap" class="me-3" style="width: 32px; height: 32px;"></i>
+                        <div>
+                            <h5 class="mb-0">{{ recent_recommendations|length }}</h5>
+                            <small>Recent Recommendations</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <i data-feather="bookmark" class="me-3" style="width: 32px; height: 32px;"></i>
+                        <div>
+                            <h5 class="mb-0">{{ favorites_count }}</h5>
+                            <small>Saved Favorites</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <i data-feather="calendar" class="me-3" style="width: 32px; height: 32px;"></i>
+                        <div>
+                            <h5 class="mb-0">{{ 'Active' if active_meal_plan else 'None' }}</h5>
+                            <small>Meal Plan Status</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-3">
+            <div class="card bg-warning text-white">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <i data-feather="trending-up" class="me-3" style="width: 32px; height: 32px;"></i>
+                        <div>
+                            <h5 class="mb-0">{{ 'Yes' if profile_complete else 'No' }}</h5>
+                            <small>Profile Complete</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h3 class="mb-3">Quick Actions</h3>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <a href="{{ url_for('recommendations') }}" class="card text-decoration-none h-100">
+                        <div class="card-body text-center p-4">
+                            <i data-feather="zap" class="text-primary mb-3" style="width: 48px; height: 48px;"></i>
+                            <h5 class="card-title">Get New Recommendations</h5>
+                            <p class="card-text text-muted">Generate personalized nutrition advice</p>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="col-md-4">
+                    <a href="{{ url_for('meal_plan') }}" class="card text-decoration-none h-100">
+                        <div class="card-body text-center p-4">
+                            <i data-feather="calendar" class="text-primary mb-3" style="width: 48px; height: 48px;"></i>
+                            <h5 class="card-title">View Meal Plans</h5>
+                            <p class="card-text text-muted">Access your personalized meal planning</p>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="col-md-4">
+                    <a href="{{ url_for('profile') }}" class="card text-decoration-none h-100">
+                        <div class="card-body text-center p-4">
+                            <i data-feather="settings" class="text-primary mb-3" style="width: 48px; height: 48px;"></i>
+                            <h5 class="card-title">Update Profile</h5>
+                            <p class="card-text text-muted">Manage your preferences and settings</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Meal Plan -->
+    {% if active_meal_plan %}
+    <div class="row mb-5">
+        <div class="col-12">
+            <h3 class="mb-3">Active Meal Plan</h3>
+            <div class="card border-success">
+                <div class="card-header bg-success text-white">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <h5 class="mb-0">{{ active_meal_plan.name }}</h5>
+                            <small>{{ active_meal_plan.duration_days }} days | Created {{ active_meal_plan.created_at.strftime('%B %d') }}</small>
+                        </div>
+                        <i data-feather="calendar" style="width: 24px; height: 24px;"></i>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <p class="mb-3">{{ active_meal_plan.description }}</p>
+                    <a href="{{ url_for('meal_plan') }}" class="btn btn-success">
+                        <i data-feather="eye" class="me-2"></i>View Full Plan
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Recent Recommendations -->
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <h3 class="mb-0">Recent Recommendations</h3>
+                <a href="{{ url_for('history') }}" class="btn btn-outline-primary btn-sm">
+                    <i data-feather="archive" class="me-1"></i>View All
+                </a>
+            </div>
+            
+            {% if recent_recommendations %}
+                <div class="row g-3">
+                    {% for recommendation in recent_recommendations %}
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="d-flex align-items-start justify-content-between mb-2">
+                                    <h6 class="card-title mb-0">{{ recommendation.title }}</h6>
+                                    <span class="badge bg-{{ 'danger' if recommendation.priority == 'high' else 'warning' if recommendation.priority == 'medium' else 'secondary' }}">
+                                        {{ recommendation.priority.title() }}
+                                    </span>
+                                </div>
+                                <p class="card-text text-muted small">
+                                    {{ recommendation.content[:150] }}{% if recommendation.content|length > 150 %}...{% endif %}
+                                </p>
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <small class="text-muted">
+                                        <i data-feather="clock" style="width: 14px; height: 14px;" class="me-1"></i>
+                                        {{ recommendation.created_at.strftime('%b %d') }}
+                                    </small>
+                                    <form method="POST" action="{{ url_for('toggle_favorite', recommendation_id=recommendation.id) }}" class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-outline-primary">
+                                            <i data-feather="heart" style="width: 14px; height: 14px;"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="card">
+                    <div class="card-body text-center p-5">
+                        <i data-feather="info" class="text-muted mb-3" style="width: 48px; height: 48px;"></i>
+                        <h5 class="text-muted">No Recommendations Yet</h5>
+                        <p class="text-muted mb-3">Get started by requesting your first personalized recommendations!</p>
+                        <a href="{{ url_for('recommendations') }}" class="btn btn-primary">
+                            <i data-feather="zap" class="me-2"></i>Get Recommendations
+                        </a>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

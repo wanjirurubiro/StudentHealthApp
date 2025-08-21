@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}AI Recommendations - NutriStudent{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex align-items-center">
+                <i data-feather="zap" class="text-primary me-3" style="width: 32px; height: 32px;"></i>
+                <div>
+                    <h1 class="mb-1">AI-Powered Recommendations</h1>
+                    <p class="text-muted mb-0">Get personalized health and nutrition advice tailored to your student lifestyle</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if not new_recommendations %}
+    <!-- Request Form -->
+    <div class="row mb-5">
+        <div class="col-md-8 mx-auto">
+            <div class="card shadow">
+                <div class="card-body p-4">
+                    <h5 class="card-title mb-3">
+                        <i data-feather="message-square" class="me-2"></i>Request New Recommendations
+                    </h5>
+                    
+                    <form method="POST">
+                        {{ form.hidden_tag() }}
+                        
+                        <div class="mb-3">
+                            {{ form.focus_area.label(class="form-label") }}
+                            {{ form.focus_area(class="form-select") }}
+                            <div class="form-text">Choose the area you'd like advice on</div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            {{ form.specific_request.label(class="form-label") }}
+                            {{ form.specific_request(class="form-control", rows="4", placeholder="E.g., I'm looking for healthy snacks that I can make in my dorm room with a microwave...") }}
+                            <div class="form-text">{{ form.specific_request.description }}</div>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i data-feather="zap" class="me-2"></i>Generate Recommendations
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Cards -->
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 bg-primary text-white">
+                <div class="card-body text-center p-4">
+                    <i data-feather="brain" class="mb-3" style="width: 48px; height: 48px;"></i>
+                    <h6>AI-Powered</h6>
+                    <p class="mb-0 small">Advanced AI analyzes your profile to provide personalized advice</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100 border-0 bg-success text-white">
+                <div class="card-body text-center p-4">
+                    <i data-feather="dollar-sign" class="mb-3" style="width: 48px; height: 48px;"></i>
+                    <h6>Budget-Friendly</h6>
+                    <p class="mb-0 small">All recommendations consider typical student budgets and constraints</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100 border-0 bg-info text-white">
+                <div class="card-body text-center p-4">
+                    <i data-feather="target" class="mb-3" style="width: 48px; height: 48px;"></i>
+                    <h6>Student-Focused</h6>
+                    <p class="mb-0 small">Tailored specifically for university life and student needs</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    {% else %}
+    <!-- Generated Recommendations -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="alert alert-success">
+                <i data-feather="check-circle" class="me-2"></i>
+                Successfully generated {{ recommendations|length }} personalized recommendations for you!
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        {% for recommendation in recommendations %}
+        <div class="col-lg-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-start justify-content-between mb-3">
+                        <h5 class="card-title mb-0">{{ recommendation.title }}</h5>
+                        <span class="badge bg-{{ 'danger' if recommendation.priority == 'high' else 'warning' if recommendation.priority == 'medium' else 'secondary' }}">
+                            {{ recommendation.priority.title() }}
+                        </span>
+                    </div>
+                    
+                    <div class="card-text mb-3" style="white-space: pre-line;">{{ recommendation.content }}</div>
+                    
+                    {% if recommendation.tags %}
+                        {% set tags = recommendation.tags | from_json %}
+                        <div class="mb-3">
+                            {% for tag in tags %}
+                                <span class="badge bg-secondary me-1">#{{ tag }}</span>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                    
+                    <div class="d-flex align-items-center justify-content-between">
+                        <small class="text-muted">
+                            <i data-feather="clock" style="width: 14px; height: 14px;" class="me-1"></i>
+                            {{ recommendation.created_at.strftime('%B %d, %Y at %I:%M %p') }}
+                        </small>
+                        <form method="POST" action="{{ url_for('toggle_favorite', recommendation_id=recommendation.id) }}" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-primary">
+                                <i data-feather="heart" style="width: 16px; height: 16px;" class="me-1"></i>
+                                Save Favorite
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="row">
+        <div class="col-12 text-center">
+            <a href="{{ url_for('recommendations') }}" class="btn btn-primary me-3">
+                <i data-feather="plus" class="me-2"></i>Get More Recommendations
+            </a>
+            <a href="{{ url_for('history') }}" class="btn btn-outline-secondary">
+                <i data-feather="archive" class="me-2"></i>View All History
+            </a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="bg-primary py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold text-white mb-4">
+                    AI-Powered Health & Nutrition for Students
+                </h1>
+                <p class="lead text-white-50 mb-4">
+                    Get personalized nutrition recommendations, meal plans, and health advice 
+                    tailored specifically for university student life. Budget-friendly, 
+                    practical, and backed by AI technology.
+                </p>
+                <div class="d-flex gap-3">
+                    <a href="{{ url_for('register') }}" class="btn btn-light btn-lg">
+                        <i data-feather="user-plus" class="me-2"></i>Get Started Free
+                    </a>
+                    <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg">
+                        <i data-feather="log-in" class="me-2"></i>Login
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <div class="p-5">
+                    <i data-feather="heart" style="width: 150px; height: 150px;" class="text-white"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="container py-5">
+    <div class="row text-center mb-5">
+        <div class="col-lg-8 mx-auto">
+            <h2 class="display-5 fw-bold mb-3">Everything You Need for Healthy Student Living</h2>
+            <p class="lead text-muted">
+                Our AI understands the unique challenges of student life and provides practical, 
+                budget-friendly health and nutrition advice.
+            </p>
+        </div>
+    </div>
+    
+    <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <i data-feather="zap" class="text-primary" style="width: 48px; height: 48px;"></i>
+                    </div>
+                    <h5 class="card-title">AI-Powered Recommendations</h5>
+                    <p class="card-text text-muted">
+                        Get personalized nutrition advice based on your profile, dietary restrictions, 
+                        and health goals using advanced AI technology.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <i data-feather="calendar" class="text-primary" style="width: 48px; height: 48px;"></i>
+                    </div>
+                    <h5 class="card-title">Smart Meal Planning</h5>
+                    <p class="card-text text-muted">
+                        Generate weekly meal plans that fit your budget, cooking skills, 
+                        and dorm/apartment kitchen setup.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <i data-feather="dollar-sign" class="text-primary" style="width: 48px; height: 48px;"></i>
+                    </div>
+                    <h5 class="card-title">Budget-Friendly Focus</h5>
+                    <p class="card-text text-muted">
+                        All recommendations consider typical student budgets and provide 
+                        affordable, healthy eating strategies.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <i data-feather="clock" class="text-primary" style="width: 48px; height: 48px;"></i>
+                    </div>
+                    <h5 class="card-title">Quick & Easy Meals</h5>
+                    <p class="card-text text-muted">
+                        Get suggestions for meals that fit your busy schedule, with quick prep times 
+                        and simple cooking methods.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <i data-feather="bookmark" class="text-primary" style="width: 48px; height: 48px;"></i>
+                    </div>
+                    <h5 class="card-title">Track Your Progress</h5>
+                    <p class="card-text text-muted">
+                        Save your favorite recommendations, track your meal plans, 
+                        and build a personal library of healthy choices.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <i data-feather="users" class="text-primary" style="width: 48px; height: 48px;"></i>
+                    </div>
+                    <h5 class="card-title">Student-Centered</h5>
+                    <p class="card-text text-muted">
+                        Designed specifically for university life, considering dorm living, 
+                        study stress, and social eating situations.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- How It Works Section -->
+<div class="bg-secondary py-5">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="display-5 fw-bold mb-3">How It Works</h2>
+                <p class="lead text-muted">Get started in three simple steps</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4 text-center">
+                <div class="bg-primary rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                    <span class="display-6 fw-bold text-white">1</span>
+                </div>
+                <h5>Create Your Profile</h5>
+                <p class="text-muted">
+                    Tell us about your dietary preferences, health goals, budget, 
+                    and cooking experience.
+                </p>
+            </div>
+            
+            <div class="col-md-4 text-center">
+                <div class="bg-primary rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                    <span class="display-6 fw-bold text-white">2</span>
+                </div>
+                <h5>Get AI Recommendations</h5>
+                <p class="text-muted">
+                    Our AI analyzes your profile and generates personalized 
+                    nutrition and meal suggestions.
+                </p>
+            </div>
+            
+            <div class="col-md-4 text-center">
+                <div class="bg-primary rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                    <span class="display-6 fw-bold text-white">3</span>
+                </div>
+                <h5>Live Healthier</h5>
+                <p class="text-muted">
+                    Follow your personalized meal plans and recommendations 
+                    to improve your health and energy.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA Section -->
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto text-center">
+            <h2 class="display-5 fw-bold mb-3">Ready to Start Your Health Journey?</h2>
+            <p class="lead text-muted mb-4">
+                Join thousands of students who are already making healthier choices 
+                with personalized AI recommendations.
+            </p>
+            <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg">
+                <i data-feather="arrow-right" class="me-2"></i>Start Now - It's Free
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
