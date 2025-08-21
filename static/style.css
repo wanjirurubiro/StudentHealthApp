@@ -1,46 +1,54 @@
 /* NutriStudent Custom Styles - Enhanced Dark Theme */
 
 :root {
-    --primary-color: #0d6efd;
-    --secondary-color: #6c757d;
-    --success-color: #198754;
-    --danger-color: #dc3545;
-    --warning-color: #ffc107;
-    --info-color: #0dcaf0;
-    --dark-color: #212529;
-    --light-color: #f8f9fa;
-    --bg-dark: #1a1d20;
-    --bg-darker: #0f1214;
-    --card-bg: #2d3436;
-    --border-color: #495057;
-    --text-muted: #6c757d;
-    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-    --shadow-light: 0 4px 6px rgba(0, 0, 0, 0.1);
-    --shadow-medium: 0 8px 25px rgba(0, 0, 0, 0.15);
-    --shadow-heavy: 0 15px 35px rgba(0, 0, 0, 0.2);
+    --primary-color: #6366f1;
+    --secondary-color: #6b7280;
+    --success-color: #10b981;
+    --danger-color: #ef4444;
+    --warning-color: #f59e0b;
+    --info-color: #06b6d4;
+    --dark-color: #1f2937;
+    --light-color: #f9fafb;
+    --bg-dark: #111827;
+    --bg-darker: #030712;
+    --card-bg: #1f2937;
+    --border-color: #374151;
+    --text-muted: #9ca3af;
+    --accent-color: #8b5cf6;
+    --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --shadow-light: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-medium: 0 10px 15px -3px rgba(0, 0, 0, 0.15);
+    --shadow-heavy: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+    --glow-primary: 0 0 20px rgba(99, 102, 241, 0.3);
+    --gradient-primary: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
 }
 
 /* Enhanced Dark Theme */
 body {
     background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-darker) 100%);
+    background-attachment: fixed;
     color: var(--light-color);
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Inter', sans-serif;
     line-height: 1.6;
     min-height: 100vh;
+    overflow-x: hidden;
 }
 
 /* Enhanced Card Styles */
 .card {
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
+    background: rgba(31, 41, 55, 0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(75, 85, 99, 0.3);
+    border-radius: 16px;
     transition: var(--transition);
     overflow: hidden;
+    position: relative;
 }
 
 .card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-heavy);
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-heavy), var(--glow-primary);
+    border-color: rgba(99, 102, 241, 0.5);
 }
 
 /* Feature Cards */
@@ -51,7 +59,8 @@ body {
 
 .feature-card:hover {
     transform: translateY(-8px) scale(1.02);
-    box-shadow: var(--shadow-heavy);
+    box-shadow: var(--shadow-heavy), var(--glow-primary);
+    border-color: rgba(99, 102, 241, 0.4);
 }
 
 .feature-card .card-body {
@@ -93,8 +102,9 @@ body {
 }
 
 .food-card:hover {
-    transform: translateY(-6px);
-    box-shadow: var(--shadow-heavy);
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--shadow-heavy), 0 0 30px rgba(99, 102, 241, 0.2);
+    border-color: rgba(99, 102, 241, 0.4);
 }
 
 .food-card .card-img-top {
@@ -667,4 +677,58 @@ body {
         border: 1px solid #000 !important;
         break-inside: avoid;
     }
+}
+
+/* Additional Visual Enhancements for Maximum Attractiveness */
+
+/* Enhanced Gradient Background */
+.bg-gradient-primary {
+    background: var(--gradient-primary);
+    position: relative;
+    overflow: hidden;
+}
+
+.bg-gradient-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 30% 40%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 10%, rgba(255,255,255,0.15) 0%, transparent 50%);
+    opacity: 0.6;
+}
+
+/* Enhanced Navigation */
+.navbar-brand {
+    font-weight: 700;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    transition: var(--transition);
+}
+
+.navbar-brand:hover {
+    transform: scale(1.05);
+}
+
+.nav-link:hover {
+    background: rgba(99, 102, 241, 0.15);
+    border-radius: 8px;
+    color: var(--primary-color) !important;
+}
+
+/* Enhanced Buttons */
+.btn-primary {
+    background: var(--gradient-primary);
+    border: none;
+    box-shadow: 0 4px 14px 0 rgba(99, 102, 241, 0.39);
+    transition: var(--transition);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px 0 rgba(99, 102, 241, 0.5);
 }
