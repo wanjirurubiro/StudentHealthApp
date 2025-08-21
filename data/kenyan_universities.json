@@ -1,0 +1,96 @@
+{
+  "public_universities": [
+    {
+      "name": "University of Nairobi",
+      "code": "UON",
+      "location": "Nairobi",
+      "student_population": 84000,
+      "campus_meal_average_kes": 180,
+      "hostel_available": true,
+      "common_food_vendors": ["Java House", "KFC", "Subway", "Local canteens"]
+    },
+    {
+      "name": "Kenyatta University",
+      "code": "KU", 
+      "location": "Nairobi",
+      "student_population": 70000,
+      "campus_meal_average_kes": 150,
+      "hostel_available": true,
+      "common_food_vendors": ["Campus cafeterias", "Mama Mboga stalls", "Local restaurants"]
+    },
+    {
+      "name": "Moi University",
+      "code": "MU",
+      "location": "Eldoret",
+      "student_population": 65000,
+      "campus_meal_average_kes": 120,
+      "hostel_available": true,
+      "common_food_vendors": ["University cafeterias", "Local food courts"]
+    },
+    {
+      "name": "Egerton University",
+      "code": "EU",
+      "location": "Nakuru",
+      "student_population": 40000,
+      "campus_meal_average_kes": 130,
+      "hostel_available": true,
+      "common_food_vendors": ["Campus dining halls", "Student cafes"]
+    },
+    {
+      "name": "Maseno University",
+      "code": "MASENO",
+      "location": "Maseno",
+      "student_population": 25000,
+      "campus_meal_average_kes": 110,
+      "hostel_available": true,
+      "common_food_vendors": ["University mess", "Local vendors"]
+    },
+    {
+      "name": "Technical University of Kenya",
+      "code": "TUK",
+      "location": "Nairobi", 
+      "student_population": 20000,
+      "campus_meal_average_kes": 160,
+      "hostel_available": true,
+      "common_food_vendors": ["Campus cafeteria", "Food trucks", "Local eateries"]
+    },
+    {
+      "name": "Jomo Kenyatta University of Agriculture and Technology",
+      "code": "JKUAT",
+      "location": "Juja",
+      "student_population": 55000,
+      "campus_meal_average_kes": 140,
+      "hostel_available": true,
+      "common_food_vendors": ["University restaurants", "Student centers", "Local food courts"]
+    }
+  ],
+  "private_universities": [
+    {
+      "name": "Strathmore University",
+      "code": "SU",
+      "location": "Nairobi",
+      "student_population": 5000,
+      "campus_meal_average_kes": 350,
+      "hostel_available": true,
+      "common_food_vendors": ["Premium cafeterias", "Java House", "Artcaffe"]
+    },
+    {
+      "name": "United States International University",
+      "code": "USIU",
+      "location": "Nairobi",
+      "student_population": 6000,
+      "campus_meal_average_kes": 320,
+      "hostel_available": true,
+      "common_food_vendors": ["University dining", "International food courts"]
+    },
+    {
+      "name": "Daystar University",
+      "code": "DSU",
+      "location": "Nairobi",
+      "student_population": 4000,
+      "campus_meal_average_kes": 280,
+      "hostel_available": true,
+      "common_food_vendors": ["Campus restaurants", "Coffee shops"]
+    }
+  ]
+}

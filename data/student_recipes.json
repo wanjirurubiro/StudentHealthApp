@@ -1,0 +1,124 @@
+{
+  "budget_friendly_recipes": [
+    {
+      "name": "Githeri (Rice and Beans)",
+      "difficulty": "easy",
+      "cook_time_minutes": 45,
+      "servings": 4,
+      "estimated_cost_kes": 120,
+      "calories_per_serving": 285,
+      "ingredients": [
+        {"item": "Rice", "quantity": "1 cup", "price_kes": 35},
+        {"item": "Beans", "quantity": "1 cup", "price_kes": 40},
+        {"item": "Onions", "quantity": "2 medium", "price_kes": 20},
+        {"item": "Tomatoes", "quantity": "3 medium", "price_kes": 25}
+      ],
+      "instructions": [
+        "Soak beans overnight, then boil until tender (30 mins)",
+        "In separate pot, cook rice until fluffy (20 mins)",
+        "Sauté onions and tomatoes until soft",
+        "Mix rice, beans, and sautéed vegetables",
+        "Season with salt and serve hot"
+      ],
+      "nutrition_notes": "High protein, fiber-rich, complete meal",
+      "student_tips": "Cook large batches for meal prep throughout the week"
+    },
+    {
+      "name": "Ugali with Sukuma Wiki",
+      "difficulty": "easy",
+      "cook_time_minutes": 25,
+      "servings": 3,
+      "estimated_cost_kes": 85,
+      "calories_per_serving": 180,
+      "ingredients": [
+        {"item": "Maize flour", "quantity": "2 cups", "price_kes": 40},
+        {"item": "Sukuma wiki", "quantity": "1 bunch", "price_kes": 20},
+        {"item": "Onions", "quantity": "1 medium", "price_kes": 15},
+        {"item": "Tomatoes", "quantity": "2 medium", "price_kes": 10}
+      ],
+      "instructions": [
+        "Boil water in heavy-bottomed pot",
+        "Gradually add maize flour while stirring continuously",
+        "Cook for 15 minutes, stirring until thick and smooth",
+        "Sauté onions until golden, add tomatoes",
+        "Add chopped sukuma wiki, cook until wilted",
+        "Serve ugali with vegetables"
+      ],
+      "nutrition_notes": "Good source of carbohydrates and vitamins",
+      "student_tips": "Use wooden spoon to prevent sticking when making ugali"
+    },
+    {
+      "name": "Chapati Wrap with Eggs",
+      "difficulty": "medium", 
+      "cook_time_minutes": 35,
+      "servings": 2,
+      "estimated_cost_kes": 95,
+      "calories_per_serving": 420,
+      "ingredients": [
+        {"item": "Wheat flour", "quantity": "2 cups", "price_kes": 30},
+        {"item": "Eggs", "quantity": "4 pieces", "price_kes": 40},
+        {"item": "Cooking oil", "quantity": "3 tbsp", "price_kes": 15},
+        {"item": "Onions", "quantity": "1 small", "price_kes": 10}
+      ],
+      "instructions": [
+        "Make chapati dough with flour, water, salt, and oil",
+        "Rest dough for 15 minutes",
+        "Roll out thin chapatis and cook on pan",
+        "Scramble eggs with diced onions",
+        "Wrap scrambled eggs in warm chapati",
+        "Serve immediately while hot"
+      ],
+      "nutrition_notes": "High protein breakfast, provides sustained energy",
+      "student_tips": "Make chapatis in batches and store for quick meals"
+    },
+    {
+      "name": "Bean Stew with Rice",
+      "difficulty": "easy",
+      "cook_time_minutes": 50,
+      "servings": 6,
+      "estimated_cost_kes": 180,
+      "calories_per_serving": 310,
+      "ingredients": [
+        {"item": "Beans", "quantity": "2 cups", "price_kes": 80},
+        {"item": "Rice", "quantity": "2 cups", "price_kes": 60},
+        {"item": "Onions", "quantity": "2 medium", "price_kes": 20},
+        {"item": "Tomatoes", "quantity": "3 medium", "price_kes": 20}
+      ],
+      "instructions": [
+        "Soak beans overnight for faster cooking",
+        "Boil beans until very tender (40 mins)",
+        "Cook rice separately until fluffy",
+        "Sauté onions until golden brown",
+        "Add tomatoes and cook until mushy",
+        "Mix cooked beans with tomato mixture",
+        "Serve over rice with vegetables"
+      ],
+      "nutrition_notes": "Complete protein when beans combined with rice",
+      "student_tips": "This recipe makes enough for multiple meals - great for meal prep"
+    }
+  ],
+  "quick_snacks": [
+    {
+      "name": "Banana Peanut Sandwich",
+      "difficulty": "easy",
+      "cook_time_minutes": 5,
+      "servings": 1,
+      "estimated_cost_kes": 45,
+      "calories_per_serving": 380,
+      "ingredients": [
+        {"item": "Bread", "quantity": "2 slices", "price_kes": 15},
+        {"item": "Bananas", "quantity": "1 large", "price_kes": 15},
+        {"item": "Groundnut paste", "quantity": "2 tbsp", "price_kes": 15}
+      ],
+      "instructions": [
+        "Slice banana into rounds",
+        "Spread groundnut paste on one bread slice",
+        "Layer banana slices on paste",
+        "Top with second bread slice",
+        "Cut diagonally and serve"
+      ],
+      "nutrition_notes": "Good source of potassium and healthy fats",
+      "student_tips": "Perfect pre-exam energy boost"
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "weekly_meal_plans": [
+    {
+      "plan_name": "Ultra Budget Student Plan",
+      "budget_category": "Very Low",
+      "weekly_cost_kes": 1200,
+      "daily_cost_kes": 171,
+      "target_calories_daily": 2000,
+      "days": {
+        "Monday": {
+          "breakfast": {
+            "meal": "Ugali with milk tea",
+            "cost_kes": 35,
+            "calories": 180,
+            "prep_time_minutes": 15
+          },
+          "lunch": {
+            "meal": "Rice and beans (Githeri)",
+            "cost_kes": 65,
+            "calories": 285,
+            "prep_time_minutes": 45
+          },
+          "dinner": {
+            "meal": "Ugali with sukuma wiki",
+            "cost_kes": 55,
+            "calories": 160,
+            "prep_time_minutes": 25
+          },
+          "snack": {
+            "meal": "Banana",
+            "cost_kes": 10,
+            "calories": 89,
+            "prep_time_minutes": 0
+          },
+          "total_daily": {
+            "cost_kes": 165,
+            "calories": 714
+          }
+        },
+        "Tuesday": {
+          "breakfast": {
+            "meal": "Bread with groundnut paste",
+            "cost_kes": 40,
+            "calories": 320,
+            "prep_time_minutes": 5
+          },
+          "lunch": {
+            "meal": "Bean stew with ugali",
+            "cost_kes": 70,
+            "calories": 290,
+            "prep_time_minutes": 50
+          },
+          "dinner": {
+            "meal": "Rice with cabbage",
+            "cost_kes": 50,
+            "calories": 180,
+            "prep_time_minutes": 30
+          },
+          "snack": {
+            "meal": "Roasted groundnuts",
+            "cost_kes": 15,
+            "calories": 85,
+            "prep_time_minutes": 0
+          },
+          "total_daily": {
+            "cost_kes": 175,
+            "calories": 875
+          }
+        }
+      },
+      "weekly_shopping_list": [
+        {"item": "Maize flour (2kg)", "cost_kes": 160, "lasts_days": 7},
+        {"item": "Rice (1kg)", "cost_kes": 120, "lasts_days": 4},
+        {"item": "Beans (1kg)", "cost_kes": 140, "lasts_days": 5},
+        {"item": "Sukuma wiki (3 bunches)", "cost_kes": 60, "lasts_days": 7},
+        {"item": "Onions (1kg)", "cost_kes": 80, "lasts_days": 7},
+        {"item": "Tomatoes (1kg)", "cost_kes": 100, "lasts_days": 5},
+        {"item": "Cooking oil (500ml)", "cost_kes": 120, "lasts_days": 10},
+        {"item": "Bread (2 loaves)", "cost_kes": 120, "lasts_days": 4},
+        {"item": "Bananas (1 dozen)", "cost_kes": 120, "lasts_days": 6},
+        {"item": "Groundnuts (500g)", "cost_kes": 100, "lasts_days": 7}
+      ],
+      "nutrition_analysis": {
+        "protein_adequate": "Marginal - focus on beans and groundnuts",
+        "vitamin_c": "Good from tomatoes and occasional fruits",
+        "iron": "Good from sukuma wiki and beans",
+        "calcium": "Low - consider milk when budget allows",
+        "fiber": "Excellent from vegetables and whole grains"
+      },
+      "meal_prep_tips": [
+        "Cook large batch of beans twice per week",
+        "Prepare ugali fresh but vegetables can be prepped in advance", 
+        "Buy vegetables every 3 days to ensure freshness",
+        "Soak beans overnight for faster cooking and fuel savings"
+      ]
+    },
+    {
+      "plan_name": "Balanced Student Plan",
+      "budget_category": "Medium",
+      "weekly_cost_kes": 3200,
+      "daily_cost_kes": 457,
+      "target_calories_daily": 2400,
+      "days": {
+        "Monday": {
+          "breakfast": {
+            "meal": "Scrambled eggs with chapati and tea",
+            "cost_kes": 85,
+            "calories": 420,
+            "prep_time_minutes": 20
+          },
+          "lunch": {
+            "meal": "Chicken and rice with vegetables",
+            "cost_kes": 180,
+            "calories": 450,
+            "prep_time_minutes": 40
+          },
+          "dinner": {
+            "meal": "Fish stew with ugali and sukuma wiki",
+            "cost_kes": 120,
+            "calories": 380,
+            "prep_time_minutes": 35
+          },
+          "snacks": {
+            "meal": "Fruit salad and groundnuts",
+            "cost_kes": 60,
+            "calories": 200,
+            "prep_time_minutes": 10
+          },
+          "total_daily": {
+            "cost_kes": 445,
+            "calories": 1450
+          }
+        },
+        "Tuesday": {
+          "breakfast": {
+            "meal": "Porridge with milk and banana",
+            "cost_kes": 70,
+            "calories": 350,
+            "prep_time_minutes": 15
+          },
+          "lunch": {
+            "meal": "Beef stew with rice and vegetables",
+            "cost_kes": 200,
+            "calories": 480,
+            "prep_time_minutes": 60
+          },
+          "dinner": {
+            "meal": "Bean curry with chapati",
+            "cost_kes": 100,
+            "calories": 390,
+            "prep_time_minutes": 45
+          },
+          "snacks": {
+            "meal": "Yogurt with fruits",
+            "cost_kes": 80,
+            "calories": 180,
+            "prep_time_minutes": 5
+          },
+          "total_daily": {
+            "cost_kes": 450,
+            "calories": 1400
+          }
+        }
+      },
+      "weekly_shopping_list": [
+        {"item": "Chicken (1kg)", "cost_kes": 400, "lasts_days": 3},
+        {"item": "Fish (500g)", "cost_kes": 250, "lasts_days": 2},
+        {"item": "Eggs (2 dozen)", "cost_kes": 240, "lasts_days": 7},
+        {"item": "Rice (2kg)", "cost_kes": 240, "lasts_days": 7},
+        {"item": "Wheat flour (2kg)", "cost_kes": 200, "lasts_days": 7},
+        {"item": "Mixed vegetables", "cost_kes": 300, "lasts_days": 5},
+        {"item": "Fruits variety", "cost_kes": 400, "lasts_days": 7},
+        {"item": "Milk (2 litres)", "cost_kes": 200, "lasts_days": 4},
+        {"item": "Cooking oil (1L)", "cost_kes": 220, "lasts_days": 14}
+      ],
+      "nutrition_analysis": {
+        "protein_adequate": "Excellent - variety of animal and plant proteins",
+        "vitamin_c": "Excellent from fruits and vegetables",
+        "iron": "Good from meat, eggs, and leafy greens",
+        "calcium": "Good from milk and dairy products",
+        "fiber": "Good from whole grains and vegetables",
+        "healthy_fats": "Good from fish and nuts"
+      },
+      "meal_prep_tips": [
+        "Marinate meats the night before cooking",
+        "Prepare chapati dough in advance",
+        "Wash and prep vegetables when you buy them",
+        "Cook grains in bulk for quick assembly meals"
+      ]
+    }
+  ],
+  "special_occasion_meals": [
+    {
+      "occasion": "Exam Period Energy Meals",
+      "focus": "Brain food and sustained energy",
+      "budget_kes": 200,
+      "duration": "3 days",
+      "key_foods": [
+        "Eggs for choline (brain health)",
+        "Fish for omega-3 fatty acids", 
+        "Dark leafy greens for iron",
+        "Bananas for quick energy",
+        "Groundnuts for healthy fats"
+      ],
+      "sample_day": {
+        "breakfast": "Eggs with whole grain toast and avocado",
+        "mid_morning": "Banana with groundnut paste",
+        "lunch": "Fish with brown rice and steamed vegetables",
+        "afternoon": "Mixed nuts and fruit",
+        "dinner": "Bean and vegetable curry with chapati",
+        "late_study": "Milk with honey and a small snack"
+      }
+    },
+    {
+      "occasion": "Recovery from Illness",
+      "focus": "Easy to digest, nutrient dense foods",
+      "budget_kes": 150,
+      "duration": "5 days",
+      "key_foods": [
+        "Clear soups and broths",
+        "Easy to digest carbohydrates",
+        "Gentle proteins like eggs",
+        "Vitamin C rich fruits",
+        "Plenty of fluids"
+      ],
+      "sample_day": {
+        "breakfast": "Soft porridge with milk and banana",
+        "mid_morning": "Fresh orange juice",
+        "lunch": "Chicken soup with soft vegetables",
+        "afternoon": "Herbal tea with honey",
+        "dinner": "Steamed rice with soft scrambled eggs",
+        "evening": "Warm milk with honey"
+      }
+    }
+  ]
+}

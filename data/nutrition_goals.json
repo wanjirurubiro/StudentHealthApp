@@ -1,0 +1,178 @@
+{
+  "common_student_goals": [
+    {
+      "goal": "Weight Management",
+      "subcategories": [
+        {
+          "name": "Healthy Weight Loss",
+          "description": "Lose weight safely while maintaining energy for studies",
+          "target_weekly_loss_kg": 0.5,
+          "caloric_deficit_daily": 500,
+          "recommended_foods": [
+            "High fiber vegetables (sukuma wiki, cabbage)",
+            "Lean proteins (fish, eggs, beans)",
+            "Whole grains (brown ugali, brown rice)",
+            "Fresh fruits for snacks"
+          ],
+          "avoid_foods": [
+            "Fried foods (samosas, mandazi)",
+            "Sugary drinks and sodas",
+            "Processed snacks",
+            "Large portions of white ugali"
+          ],
+          "student_tips": [
+            "Eat smaller, more frequent meals",
+            "Drink water before meals",
+            "Walk more around campus",
+            "Avoid late night snacking during study sessions"
+          ]
+        },
+        {
+          "name": "Healthy Weight Gain",
+          "description": "Gain weight and build muscle with good nutrition",
+          "target_weekly_gain_kg": 0.3,
+          "caloric_surplus_daily": 300,
+          "recommended_foods": [
+            "Protein-rich foods (eggs, fish, chicken, beans)",
+            "Healthy fats (avocados, groundnuts, cooking oil)",
+            "Dense carbohydrates (ugali, rice, sweet potatoes)",
+            "Milk and dairy products when possible"
+          ],
+          "student_tips": [
+            "Eat 5-6 small meals throughout the day",
+            "Include protein in every meal",
+            "Don't skip breakfast",
+            "Add groundnut paste to fruits and bread"
+          ]
+        }
+      ]
+    },
+    {
+      "goal": "Academic Performance",
+      "subcategories": [
+        {
+          "name": "Brain Health & Focus",
+          "description": "Optimize nutrition for better concentration and memory",
+          "key_nutrients": [
+            {"nutrient": "Omega-3 fatty acids", "sources": ["Fish (tilapia, sardines)", "Groundnuts", "Chia seeds"]},
+            {"nutrient": "Iron", "sources": ["Sukuma wiki", "Beans", "Eggs", "Meat"]},
+            {"nutrient": "B-vitamins", "sources": ["Whole grains", "Eggs", "Leafy greens", "Beans"]},
+            {"nutrient": "Antioxidants", "sources": ["Berries", "Dark leafy greens", "Colorful vegetables"]}
+          ],
+          "meal_timing": [
+            "Eat balanced breakfast before morning classes",
+            "Have protein-rich snacks during long study sessions",
+            "Avoid heavy meals right before exams",
+            "Stay hydrated throughout the day"
+          ],
+          "study_snacks": [
+            "Hard boiled eggs",
+            "Mixed nuts and fruits",
+            "Yogurt with bananas",
+            "Whole grain bread with avocado"
+          ]
+        },
+        {
+          "name": "Energy & Stamina",
+          "description": "Maintain steady energy levels for long study sessions",
+          "recommended_eating_pattern": "5-6 small meals throughout the day",
+          "energy_foods": [
+            "Complex carbohydrates (brown ugali, oats, sweet potatoes)",
+            "Lean proteins for sustained energy",
+            "Healthy fats for brain function",
+            "Fresh fruits for quick energy"
+          ],
+          "avoid_patterns": [
+            "Skipping meals during exam periods",
+            "Relying on caffeine and sugar for energy",
+            "Eating large meals before studying",
+            "Staying up all night without proper nutrition"
+          ]
+        }
+      ]
+    },
+    {
+      "goal": "Budget Nutrition",
+      "subcategories": [
+        {
+          "name": "Maximum Nutrition on Minimum Budget", 
+          "description": "Get the most nutritional value for every shilling spent",
+          "cost_effective_proteins": [
+            {"food": "Beans and lentils", "protein_per_kes": "High", "price_kes_per_kg": 120},
+            {"food": "Eggs", "protein_per_kes": "Very High", "price_kes_per_piece": 12},
+            {"food": "Ground nuts", "protein_per_kes": "High", "price_kes_per_cup": 40}
+          ],
+          "nutrient_dense_vegetables": [
+            {"food": "Sukuma wiki", "nutrients": "Iron, Vitamins A,C,K", "price_kes_per_bunch": 20},
+            {"food": "Carrots", "nutrients": "Vitamin A, Fiber", "price_kes_per_kg": 60},
+            {"food": "Sweet potatoes", "nutrients": "Vitamin A, Carbs, Fiber", "price_kes_per_kg": 80}
+          ],
+          "budget_meal_ideas": [
+            "Githeri (rice and beans) - complete protein for under 150 KES",
+            "Ugali with sukuma wiki and eggs - balanced meal for 100 KES", 
+            "Bean stew with rice - feeds 4 people for 200 KES",
+            "Groundnut stew with vegetables - protein and vitamins for 120 KES"
+          ]
+        }
+      ]
+    },
+    {
+      "goal": "Health Conditions",
+      "subcategories": [
+        {
+          "name": "Digestive Health",
+          "description": "Manage common student digestive issues",
+          "common_issues": [
+            {
+              "issue": "Irregular eating schedule",
+              "solutions": [
+                "Set meal reminders on phone",
+                "Prep meals in advance when possible",
+                "Keep healthy snacks readily available",
+                "Don't skip breakfast even when rushing to class"
+              ]
+            },
+            {
+              "issue": "Stress eating during exams",
+              "solutions": [
+                "Plan healthy study snacks in advance",
+                "Keep fruits and nuts instead of processed snacks",
+                "Practice mindful eating even when stressed",
+                "Stay hydrated to avoid mistaking thirst for hunger"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "kenyan_specific_nutrition_challenges": [
+    {
+      "challenge": "Limited access to diverse foods in rural campuses",
+      "solutions": [
+        "Focus on locally available seasonal produce",
+        "Learn to prepare traditional foods in healthier ways",
+        "Supplement with locally available fruits",
+        "Form food sharing groups with other students"
+      ]
+    },
+    {
+      "challenge": "High cost of protein sources",
+      "solutions": [
+        "Combine rice and beans for complete protein",
+        "Buy eggs in bulk when possible",
+        "Choose local fish over imported meat",
+        "Include groundnuts and other legumes regularly"
+      ]
+    },
+    {
+      "challenge": "Limited cooking facilities in hostels",
+      "solutions": [
+        "Master simple, one-pot meals",
+        "Invest in basic cooking equipment with roommates",
+        "Learn no-cook meal preparations",
+        "Coordinate cooking schedules with hostel mates"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "budget_categories": [
+    {
+      "category": "Very Low",
+      "weekly_range_kes": {
+        "min": 800,
+        "max": 1500
+      },
+      "daily_average_kes": 171,
+      "meal_breakdown": {
+        "breakfast": 40,
+        "lunch": 60,
+        "dinner": 55,
+        "snacks": 16
+      },
+      "recommended_foods": [
+        "Ugali and sukuma wiki",
+        "Rice and beans (githeri)",
+        "Bread and eggs",
+        "Bananas and groundnuts",
+        "Local seasonal vegetables"
+      ],
+      "shopping_tips": [
+        "Buy ingredients in bulk when possible",
+        "Shop at local markets for better prices", 
+        "Focus on filling staples like ugali and rice",
+        "Cook large portions for multiple meals"
+      ],
+      "challenges": [
+        "Limited variety in meals",
+        "Risk of nutritional deficiencies",
+        "Requires careful meal planning"
+      ]
+    },
+    {
+      "category": "Low", 
+      "weekly_range_kes": {
+        "min": 1500,
+        "max": 2500
+      },
+      "daily_average_kes": 286,
+      "meal_breakdown": {
+        "breakfast": 60,
+        "lunch": 100,
+        "dinner": 90,
+        "snacks": 36
+      },
+      "recommended_foods": [
+        "Varied ugali with different vegetables",
+        "Rice with beans and meat occasionally",
+        "Chapati with eggs or vegetables",
+        "Fresh fruits like bananas and oranges",
+        "Milk and yogurt occasionally"
+      ],
+      "shopping_tips": [
+        "Can afford some protein variety",
+        "Buy seasonal fruits and vegetables",
+        "Occasional meat purchases possible",
+        "Shop at both markets and small supermarkets"
+      ],
+      "challenges": [
+        "Still limited meat consumption",
+        "Need to be strategic with purchases",
+        "Minimal eating out options"
+      ]
+    },
+    {
+      "category": "Medium",
+      "weekly_range_kes": {
+        "min": 2500, 
+        "max": 4000
+      },
+      "daily_average_kes": 464,
+      "meal_breakdown": {
+        "breakfast": 90,
+        "lunch": 160,
+        "dinner": 140,
+        "snacks": 74
+      },
+      "recommended_foods": [
+        "Balanced meals with protein daily",
+        "Variety of vegetables and fruits",
+        "Meat 2-3 times per week",
+        "Fish occasionally",
+        "Dairy products regularly"
+      ],
+      "shopping_tips": [
+        "Can shop at supermarkets for convenience",
+        "Afford pre-packaged items occasionally",
+        "Can buy some campus meals",
+        "More flexibility in food choices"
+      ],
+      "challenges": [
+        "May overspend on convenience foods",
+        "Need to balance cost and nutrition",
+        "Temptation to eat out more often"
+      ]
+    },
+    {
+      "category": "High",
+      "weekly_range_kes": {
+        "min": 4000,
+        "max": 6000
+      },
+      "daily_average_kes": 714,
+      "meal_breakdown": {
+        "breakfast": 120,
+        "lunch": 250,
+        "dinner": 220,
+        "snacks": 124
+      },
+      "recommended_foods": [
+        "High quality proteins daily",
+        "Wide variety of fresh produce",
+        "Regular meat and fish consumption",
+        "Premium dairy products",
+        "Imported or specialty items occasionally"
+      ],
+      "shopping_tips": [
+        "Can afford supermarket shopping",
+        "Option to eat at campus restaurants",
+        "Can buy organic or premium products",
+        "Flexibility for dining out occasionally"
+      ],
+      "challenges": [
+        "Easy to overspend on unnecessary items",
+        "May neglect cooking skills",
+        "Risk of poor food choices despite high budget"
+      ]
+    }
+  ],
+  "money_saving_tips": [
+    {
+      "tip": "Cook in bulk and meal prep",
+      "savings_percentage": 25,
+      "description": "Prepare large batches and store portions for the week"
+    },
+    {
+      "tip": "Buy seasonal produce",
+      "savings_percentage": 30,
+      "description": "Fruits and vegetables are cheaper when in season"
+    },
+    {
+      "tip": "Shop at local markets",
+      "savings_percentage": 20,
+      "description": "Markets often have better prices than supermarkets"
+    },
+    {
+      "tip": "Form buying groups with friends",
+      "savings_percentage": 15,
+      "description": "Buy ingredients in bulk and split costs"
+    },
+    {
+      "tip": "Limit eating out",
+      "savings_percentage": 40,
+      "description": "Campus meals and restaurants are expensive compared to cooking"
+    }
+  ]
+}
