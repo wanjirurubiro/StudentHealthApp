@@ -56,9 +56,15 @@
             <div class="col-lg-6 text-center">
                 <div class="position-relative">
                     <!-- Main Hero Image -->
-                    <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
-                         alt="Healthy African Student Meals" 
-                         class="img-fluid rounded-4 shadow-lg animate-float" style="max-height: 400px; object-fit: cover; width: 100%;">
+                    <div class="hero-image-container position-relative">
+                        <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Healthy Student Meals" 
+                             class="img-fluid rounded-4 shadow-lg hero-image" 
+                             style="max-height: 400px; object-fit: cover; width: 100%; cursor: pointer;">
+                        <div class="hero-overlay">
+                            <h5 class="text-white mb-0">🍽️ Nutritious & Affordable</h5>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -78,49 +84,140 @@
     
     <div class="row g-4 mb-5">
         <div class="col-md-6 col-lg-3">
-            <div class="card h-100 border-0 shadow food-card">
-                <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" 
-                     class="card-img-top" alt="Traditional African Dishes" style="height: 200px; object-fit: cover;">
+            <div class="card h-100 border-0 shadow food-card interactive-card" onclick="showFoodDetails('kenyan')">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         class="card-img-top food-image" alt="Traditional African Dishes" style="height: 200px; object-fit: cover;">
+                    <div class="image-overlay">
+                        <span class="overlay-text">🍽️ Click to explore!</span>
+                    </div>
+                </div>
                 <div class="card-body text-center">
-                    <h6 class="text-primary">Kenyan Favorites</h6>
+                    <h6 class="text-light">Kenyan Favorites</h6>
                     <p class="small text-muted mb-0">Traditional meals within student budgets</p>
-                    <div class="badge bg-success mt-2">KES 150-300</div>
+                    <div class="badge bg-success mt-2 interactive-badge">KES 150-300</div>
                 </div>
             </div>
         </div>
         
         <div class="col-md-6 col-lg-3">
-            <div class="card h-100 border-0 shadow food-card">
-                <img src="https://images.unsplash.com/photo-1515543904379-3d0e791fde44?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" 
-                     class="card-img-top" alt="Healthy Student Snacks" style="height: 200px; object-fit: cover;">
+            <div class="card h-100 border-0 shadow food-card interactive-card" onclick="showFoodDetails('snacks')">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1515543904379-3d0e791fde44?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         class="card-img-top food-image" alt="Healthy Student Snacks" style="height: 200px; object-fit: cover;">
+                    <div class="image-overlay">
+                        <span class="overlay-text">🥜 Click to explore!</span>
+                    </div>
+                </div>
                 <div class="card-body text-center">
-                    <h6 class="text-primary">Healthy Snacks</h6>
+                    <h6 class="text-light">Healthy Snacks</h6>
                     <p class="small text-muted mb-0">Quick energy boosters for study sessions</p>
-                    <div class="badge bg-success mt-2">KES 50-120</div>
+                    <div class="badge bg-success mt-2 interactive-badge">KES 50-120</div>
                 </div>
             </div>
         </div>
         
         <div class="col-md-6 col-lg-3">
-            <div class="card h-100 border-0 shadow food-card">
-                <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" 
-                     class="card-img-top" alt="University Cafeteria Meals" style="height: 200px; object-fit: cover;">
+            <div class="card h-100 border-0 shadow food-card interactive-card" onclick="showFoodDetails('campus')">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         class="card-img-top food-image" alt="University Cafeteria Meals" style="height: 200px; object-fit: cover;">
+                    <div class="image-overlay">
+                        <span class="overlay-text">🏫 Click to explore!</span>
+                    </div>
+                </div>
                 <div class="card-body text-center">
-                    <h6 class="text-primary">Campus Meals</h6>
-                    <p class="small text-muted mb-0">Make smart choices at your university cafeteria</p>
-                    <div class="badge bg-success mt-2">KES 200-400</div>
+                    <h6 class="text-light">Campus Meals</h6>
+                    <p class="small text-muted mb-0">Smart choices at your university cafeteria</p>
+                    <div class="badge bg-success mt-2 interactive-badge">KES 200-400</div>
                 </div>
             </div>
         </div>
         
         <div class="col-md-6 col-lg-3">
-            <div class="card h-100 border-0 shadow food-card">
-                <img src="https://images.unsplash.com/photo-1610348725531-843dff563e2c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" 
-                     class="card-img-top" alt="Fresh African Vegetables" style="height: 200px; object-fit: cover;">
+            <div class="card h-100 border-0 shadow food-card interactive-card" onclick="showFoodDetails('fresh')">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1610348725531-843dff563e2c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         class="card-img-top food-image" alt="Fresh African Vegetables" style="height: 200px; object-fit: cover;">
+                    <div class="image-overlay">
+                        <span class="overlay-text">🥬 Click to explore!</span>
+                    </div>
+                </div>
                 <div class="card-body text-center">
-                    <h6 class="text-primary">Fresh & Local</h6>
+                    <h6 class="text-light">Fresh & Local</h6>
                     <p class="small text-muted mb-0">Market-fresh ingredients for home cooking</p>
-                    <div class="badge bg-success mt-2">KES 100-250</div>
+                    <div class="badge bg-success mt-2 interactive-badge">KES 100-250</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Additional Food Gallery Row -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 border-0 shadow food-card interactive-card" onclick="showFoodDetails('breakfast')">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         class="card-img-top food-image" alt="Breakfast Options" style="height: 200px; object-fit: cover;">
+                    <div class="image-overlay">
+                        <span class="overlay-text">🌅 Click to explore!</span>
+                    </div>
+                </div>
+                <div class="card-body text-center">
+                    <h6 class="text-light">Student Breakfast</h6>
+                    <p class="small text-muted mb-0">Start your day right with nutritious meals</p>
+                    <div class="badge bg-warning mt-2 interactive-badge">KES 80-200</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 border-0 shadow food-card interactive-card" onclick="showFoodDetails('proteins')">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1598514982901-ae62764ae2e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         class="card-img-top food-image" alt="Protein Sources" style="height: 200px; object-fit: cover;">
+                    <div class="image-overlay">
+                        <span class="overlay-text">🥩 Click to explore!</span>
+                    </div>
+                </div>
+                <div class="card-body text-center">
+                    <h6 class="text-light">Protein Power</h6>
+                    <p class="small text-muted mb-0">Affordable protein sources for students</p>
+                    <div class="badge bg-info mt-2 interactive-badge">KES 120-350</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 border-0 shadow food-card interactive-card" onclick="showFoodDetails('fruits')">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1619566636858-adf3ef46400b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         class="card-img-top food-image" alt="Fresh Fruits" style="height: 200px; object-fit: cover;">
+                    <div class="image-overlay">
+                        <span class="overlay-text">🍎 Click to explore!</span>
+                    </div>
+                </div>
+                <div class="card-body text-center">
+                    <h6 class="text-light">Fresh Fruits</h6>
+                    <p class="small text-muted mb-0">Vitamin-rich seasonal fruits</p>
+                    <div class="badge bg-warning mt-2 interactive-badge">KES 30-150</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 border-0 shadow food-card interactive-card" onclick="showFoodDetails('drinks')">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1622597467836-f3285f2131b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         class="card-img-top food-image" alt="Healthy Drinks" style="height: 200px; object-fit: cover;">
+                    <div class="image-overlay">
+                        <span class="overlay-text">🥤 Click to explore!</span>
+                    </div>
+                </div>
+                <div class="card-body text-center">
+                    <h6 class="text-light">Healthy Drinks</h6>
+                    <p class="small text-muted mb-0">Refreshing and nutritious beverages</p>
+                    <div class="badge bg-info mt-2 interactive-badge">KES 40-120</div>
                 </div>
             </div>
         </div>
@@ -411,6 +508,24 @@ function calculateMeals() {
         Breakfast: KES ${breakfastBudget} | Lunch: KES ${lunchBudget}<br>
         Dinner: KES ${dinnerBudget} | Snacks: KES ${snackBudget}
     `;
+}
+
+function showFoodDetails(category) {
+    const foodData = {
+        kenyan: { emoji: '🇰🇪', title: 'Kenyan Favorites', items: ['Ugali & Sukuma Wiki', 'Rice & Beans', 'Githeri', 'Chapati'] },
+        snacks: { emoji: '🥜', title: 'Healthy Snacks', items: ['Roasted Groundnuts', 'Fresh Fruits', 'Boiled Eggs', 'Yogurt'] },
+        campus: { emoji: '🏫', title: 'Campus Meals', items: ['Cafeteria Specials', 'Student Combos', 'Quick Bites', 'Healthy Options'] },
+        fresh: { emoji: '🥬', title: 'Fresh & Local', items: ['Seasonal Vegetables', 'Market Produce', 'Herbs & Spices', 'Local Fruits'] },
+        breakfast: { emoji: '🌅', title: 'Student Breakfast', items: ['Porridge', 'Tea & Bread', 'Fruit Salad', 'Mandazi'] },
+        proteins: { emoji: '🥩', title: 'Protein Power', items: ['Chicken', 'Fish', 'Beans & Lentils', 'Milk & Eggs'] },
+        fruits: { emoji: '🍎', title: 'Fresh Fruits', items: ['Bananas', 'Oranges', 'Mangoes', 'Avocado'] },
+        drinks: { emoji: '🥤', title: 'Healthy Drinks', items: ['Fresh Juice', 'Smoothies', 'Traditional Drinks', 'Water'] }
+    };
+    
+    const data = foodData[category];
+    if (data) {
+        alert(`${data.emoji} ${data.title}\n\n• ${data.items.join('\n• ')}\n\nClick OK to continue exploring!`);
+    }
 }
 </script>
 {% endblock %}

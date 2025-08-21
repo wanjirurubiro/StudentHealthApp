@@ -1,34 +1,35 @@
 /* NutriStudent Custom Styles - Enhanced Dark Theme */
 
 :root {
-    --primary-color: #6366f1;
-    --secondary-color: #6b7280;
-    --success-color: #10b981;
-    --danger-color: #ef4444;
-    --warning-color: #f59e0b;
-    --info-color: #06b6d4;
-    --dark-color: #1f2937;
-    --light-color: #f9fafb;
-    --bg-dark: #111827;
-    --bg-darker: #030712;
-    --card-bg: #1f2937;
-    --border-color: #374151;
-    --text-muted: #9ca3af;
-    --accent-color: #8b5cf6;
-    --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    --shadow-light: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-    --shadow-medium: 0 10px 15px -3px rgba(0, 0, 0, 0.15);
-    --shadow-heavy: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
-    --glow-primary: 0 0 20px rgba(99, 102, 241, 0.3);
-    --gradient-primary: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+    --primary-color: #ffffff;
+    --secondary-color: #6c757d;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --info-color: #17a2b8;
+    --dark-color: #212529;
+    --light-color: #ffffff;
+    --bg-dark: #0d1117;
+    --bg-darker: #000000;
+    --card-bg: #161b22;
+    --card-hover: #21262d;
+    --border-color: #30363d;
+    --text-muted: #8b949e;
+    --accent-color: #f0f6fc;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --shadow-light: 0 4px 6px rgba(0, 0, 0, 0.3);
+    --shadow-medium: 0 8px 15px rgba(0, 0, 0, 0.4);
+    --shadow-heavy: 0 16px 32px rgba(0, 0, 0, 0.5);
+    --glow-white: 0 0 20px rgba(255, 255, 255, 0.1);
+    --gradient-dark: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-darker) 100%);
 }
 
 /* Enhanced Dark Theme */
 body {
-    background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-darker) 100%);
+    background: var(--gradient-dark);
     background-attachment: fixed;
     color: var(--light-color);
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Inter', sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
     line-height: 1.6;
     min-height: 100vh;
     overflow-x: hidden;
@@ -36,9 +37,9 @@ body {
 
 /* Enhanced Card Styles */
 .card {
-    background: rgba(31, 41, 55, 0.8);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(75, 85, 99, 0.3);
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
     border-radius: 16px;
     transition: var(--transition);
     overflow: hidden;
@@ -46,9 +47,10 @@ body {
 }
 
 .card:hover {
-    transform: translateY(-6px);
-    box-shadow: var(--shadow-heavy), var(--glow-primary);
-    border-color: rgba(99, 102, 241, 0.5);
+    transform: translateY(-8px) scale(1.02);
+    background: var(--card-hover);
+    box-shadow: var(--shadow-heavy), var(--glow-white);
+    border-color: rgba(255, 255, 255, 0.2);
 }
 
 /* Feature Cards */
@@ -58,9 +60,10 @@ body {
 }
 
 .feature-card:hover {
-    transform: translateY(-8px) scale(1.02);
-    box-shadow: var(--shadow-heavy), var(--glow-primary);
-    border-color: rgba(99, 102, 241, 0.4);
+    transform: translateY(-10px) scale(1.05) rotate(1deg);
+    box-shadow: var(--shadow-heavy), var(--glow-white);
+    border-color: rgba(255, 255, 255, 0.3);
+    background: var(--card-hover);
 }
 
 .feature-card .card-body {
@@ -102,9 +105,32 @@ body {
 }
 
 .food-card:hover {
-    transform: translateY(-8px) scale(1.02);
-    box-shadow: var(--shadow-heavy), 0 0 30px rgba(99, 102, 241, 0.2);
-    border-color: rgba(99, 102, 241, 0.4);
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: var(--shadow-heavy), 0 0 30px rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.food-card {
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.food-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+    transform: translateX(-100%);
+    transition: transform 0.8s;
+    z-index: 1;
+}
+
+.food-card:hover::before {
+    transform: translateX(100%);
 }
 
 .food-card .card-img-top {
@@ -122,8 +148,9 @@ body {
 }
 
 .budget-card:hover {
-    transform: translateY(-4px) scale(1.02);
-    box-shadow: var(--shadow-medium);
+    transform: translateY(-8px) scale(1.03) rotate(-1deg);
+    box-shadow: var(--shadow-heavy), var(--glow-white);
+    background: var(--card-hover);
 }
 
 /* Recommendation Cards */
@@ -681,9 +708,9 @@ body {
 
 /* Additional Visual Enhancements for Maximum Attractiveness */
 
-/* Enhanced Gradient Background */
+/* Enhanced Dark Background */
 .bg-gradient-primary {
-    background: var(--gradient-primary);
+    background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
     position: relative;
     overflow: hidden;
 }
@@ -695,40 +722,232 @@ body {
     left: 0;
     right: 0;
     bottom: 0;
-    background: radial-gradient(circle at 30% 40%, rgba(255,255,255,0.1) 0%, transparent 50%),
-                radial-gradient(circle at 80% 10%, rgba(255,255,255,0.15) 0%, transparent 50%);
-    opacity: 0.6;
+    background: radial-gradient(circle at 30% 40%, rgba(255,255,255,0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 10%, rgba(255,255,255,0.08) 0%, transparent 50%);
+    opacity: 0.8;
 }
 
 /* Enhanced Navigation */
 .navbar-brand {
     font-weight: 700;
-    background: var(--gradient-primary);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: var(--light-color);
     transition: var(--transition);
 }
 
 .navbar-brand:hover {
     transform: scale(1.05);
+    color: var(--light-color);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
 }
 
 .nav-link:hover {
-    background: rgba(99, 102, 241, 0.15);
+    background: rgba(255, 255, 255, 0.1);
     border-radius: 8px;
-    color: var(--primary-color) !important;
+    color: var(--light-color) !important;
+    transform: translateY(-1px);
 }
 
 /* Enhanced Buttons */
 .btn-primary {
-    background: var(--gradient-primary);
-    border: none;
-    box-shadow: 0 4px 14px 0 rgba(99, 102, 241, 0.39);
+    background: linear-gradient(135deg, #333333 0%, #1a1a1a 100%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--light-color);
+    box-shadow: 0 4px 14px 0 rgba(0, 0, 0, 0.3);
     transition: var(--transition);
 }
 
 .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px 0 rgba(99, 102, 241, 0.5);
+    transform: translateY(-3px) scale(1.02);
+    background: linear-gradient(135deg, #404040 0%, #2a2a2a 100%);
+    box-shadow: 0 8px 25px 0 rgba(0, 0, 0, 0.4), var(--glow-white);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Interactive Image Containers */
+.image-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.food-image {
+    transition: var(--transition);
+    filter: brightness(0.9);
+}
+
+.image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: var(--transition);
+    border-radius: 12px;
+}
+
+.overlay-text {
+    color: white;
+    font-weight: bold;
+    font-size: 1.1rem;
+    text-align: center;
+    transform: scale(0.8);
+    transition: var(--transition);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+.interactive-card:hover .image-overlay {
+    opacity: 1;
+}
+
+.interactive-card:hover .overlay-text {
+    transform: scale(1) rotate(2deg);
+}
+
+.interactive-card:hover .food-image {
+    filter: brightness(1.1) saturate(1.3);
+    transform: scale(1.1) rotate(-1deg);
+}
+
+/* Interactive Badges */
+.interactive-badge {
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.interactive-badge:hover {
+    transform: scale(1.2) rotate(-3deg);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+/* Hero Image Container */
+.hero-image-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.hero-image {
+    transition: var(--transition);
+    filter: brightness(0.85);
+}
+
+.hero-overlay {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+    padding: 15px;
+    border-radius: 12px;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.hero-image-container:hover .hero-image {
+    filter: brightness(1) saturate(1.2);
+    transform: scale(1.05);
+}
+
+.hero-image-container:hover .hero-overlay {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Enhanced Card Interactions */
+.interactive-card {
+    cursor: pointer;
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+.interactive-card:hover {
+    animation: wobble 0.6s ease-in-out;
+}
+
+@keyframes wobble {
+    0% { transform: translateY(-10px) scale(1.05) rotateZ(-1deg); }
+    25% { transform: translateY(-12px) scale(1.06) rotateZ(1deg); }
+    50% { transform: translateY(-10px) scale(1.05) rotateZ(-0.5deg); }
+    75% { transform: translateY(-11px) scale(1.055) rotateZ(0.5deg); }
+    100% { transform: translateY(-10px) scale(1.05) rotateZ(0deg); }
+}
+
+/* Card Content Animations */
+.interactive-card .card-body {
+    position: relative;
+    z-index: 2;
+}
+
+.interactive-card:hover .card-body h6 {
+    animation: glow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 5px rgba(255,255,255,0.5);
+    }
+    to {
+        text-shadow: 0 0 15px rgba(255,255,255,0.8), 0 0 25px rgba(255,255,255,0.3);
+    }
+}
+
+/* Cute Pulse Animation for Cards */
+.food-card::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+    border-radius: 18px;
+    opacity: 0;
+    transition: var(--transition);
+    z-index: -1;
+}
+
+.food-card:hover::after {
+    opacity: 1;
+    animation: borderPulse 2s ease-in-out infinite;
+}
+
+@keyframes borderPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.3;
+    }
+    50% {
+        transform: scale(1.02);
+        opacity: 0.8;
+    }
+}
+
+/* Enhanced Button Outline */
+.btn-outline-light:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.8);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(255,255,255,0.2);
+}
+
+/* Form Control Dark Theme */
+.form-control, .form-select {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--light-color);
+}
+
+.form-control:focus, .form-select:focus {
+    background: var(--card-hover);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.1);
+    color: var(--light-color);
 }
