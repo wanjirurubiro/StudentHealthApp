@@ -1,0 +1,337 @@
+{% extends "base.html" %}
+
+{% block title %}Profile Settings - NutriStudent{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="d-flex align-items-center mb-4">
+                <i data-feather="settings" class="text-primary me-3" style="width: 32px; height: 32px;"></i>
+                <h1 class="mb-0">Profile Settings</h1>
+            </div>
+
+            <div class="card shadow border-0">
+                <div class="card-body p-4">
+                    <div class="alert alert-info border-0">
+                        <i data-feather="info" class="me-2"></i>
+                        Complete your profile to get more personalized recommendations. 
+                        All fields are optional but help us provide better advice for Kenyan student life.
+                    </div>
+
+                    <form method="POST" id="profileForm">
+                        {{ form.hidden_tag() }}
+                        
+                        <!-- Basic Information Section -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="text-primary border-bottom pb-2 mb-3">
+                                    <i data-feather="user" class="me-2"></i>Basic Information
+                                </h5>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    {{ form.age.label(class="form-label") }}
+                                    <div class="input-group">
+                                        {{ form.age(class="form-control") }}
+                                        <span class="input-group-text">years</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    {{ form.gender.label(class="form-label") }}
+                                    {{ form.gender(class="form-select") }}
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    {{ form.activity_level.label(class="form-label") }}
+                                    {{ form.activity_level(class="form-select") }}
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    {{ form.height.label(class="form-label") }}
+                                    <div class="input-group">
+                                        {{ form.height(class="form-control") }}
+                                        <span class="input-group-text">cm</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    {{ form.weight.label(class="form-label") }}
+                                    <div class="input-group">
+                                        {{ form.weight(class="form-control") }}
+                                        <span class="input-group-text">kg</span>
+                                    </div>
+                                    <div class="form-text" id="bmiResult"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Student Information Section -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="text-primary border-bottom pb-2 mb-3">
+                                    <i data-feather="book" class="me-2"></i>Student Information
+                                </h5>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    {{ form.university.label(class="form-label") }}
+                                    {{ form.university(class="form-control", placeholder="e.g., University of Nairobi") }}
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    {{ form.year_of_study.label(class="form-label") }}
+                                    {{ form.year_of_study(class="form-select") }}
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    {{ form.budget_range.label(class="form-label") }}
+                                    {{ form.budget_range(class="form-select") }}
+                                    <div class="form-text">
+                                        <i data-feather="info" class="me-1" style="width: 14px; height: 14px;"></i>
+                                        This helps us recommend affordable options
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    {{ form.cooking_experience.label(class="form-label") }}
+                                    {{ form.cooking_experience(class="form-select") }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dietary Information Section -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="text-primary border-bottom pb-2 mb-3">
+                                    <i data-feather="coffee" class="me-2"></i>Dietary Information
+                                </h5>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    {{ form.dietary_restrictions.label(class="form-label") }}
+                                    {{ form.dietary_restrictions(class="form-control", rows="4", placeholder="e.g., vegetarian, halal, no pork") }}
+                                    <div class="form-text">{{ form.dietary_restrictions.description }}</div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    {{ form.allergies.label(class="form-label") }}
+                                    {{ form.allergies(class="form-control", rows="4", placeholder="e.g., nuts, dairy, eggs") }}
+                                    <div class="form-text">{{ form.allergies.description }}</div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    {{ form.health_goals.label(class="form-label") }}
+                                    {{ form.health_goals(class="form-control", rows="4", placeholder="e.g., lose weight, gain muscle, more energy") }}
+                                    <div class="form-text">{{ form.health_goals.description }}</div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    {{ form.preferred_cuisines.label(class="form-label") }}
+                                    {{ form.preferred_cuisines(class="form-control", rows="4", placeholder="e.g., Kenyan, Indian, Chinese, Italian") }}
+                                    <div class="form-text">{{ form.preferred_cuisines.description }}</div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    {{ form.meal_frequency.label(class="form-label") }}
+                                    {{ form.meal_frequency(class="form-select") }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="d-flex gap-3">
+                                    <button type="submit" class="btn btn-primary" id="saveBtn">
+                                        <span id="saveBtnText">
+                                            <i data-feather="save" class="me-2"></i>Save Profile
+                                        </span>
+                                        <span id="saveSpinner" class="d-none">
+                                            <span class="spinner-border spinner-border-sm me-2"></span>
+                                            Saving...
+                                        </span>
+                                    </button>
+                                    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+                                        <i data-feather="arrow-left" class="me-2"></i>Back to Dashboard
+                                    </a>
+                                    <button type="button" class="btn btn-outline-info" onclick="previewRecommendations()">
+                                        <i data-feather="eye" class="me-2"></i>Preview Recommendations
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Preview Modal -->
+<div class="modal fade" id="previewModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i data-feather="eye" class="me-2"></i>Recommendation Preview
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="previewContent">
+                    <div class="text-center py-4">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <p class="mt-2 text-muted">Generating preview based on your profile...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// BMI Calculator
+function calculateBMI() {
+    const height = document.getElementById('height').value;
+    const weight = document.getElementById('weight').value;
+    const resultDiv = document.getElementById('bmiResult');
+    
+    if (height && weight && height > 0 && weight > 0) {
+        const heightM = height / 100;
+        const bmi = (weight / (heightM * heightM)).toFixed(1);
+        
+        let category = '';
+        let className = '';
+        
+        if (bmi < 18.5) {
+            category = 'Underweight';
+            className = 'text-info';
+        } else if (bmi < 25) {
+            category = 'Normal weight';
+            className = 'text-success';
+        } else if (bmi < 30) {
+            category = 'Overweight';
+            className = 'text-warning';
+        } else {
+            category = 'Obese';
+            className = 'text-danger';
+        }
+        
+        resultDiv.innerHTML = `<small class="${className}">BMI: ${bmi} (${category})</small>`;
+    } else {
+        resultDiv.innerHTML = '';
+    }
+}
+
+document.getElementById('height').addEventListener('input', calculateBMI);
+document.getElementById('weight').addEventListener('input', calculateBMI);
+
+// Initial BMI calculation
+calculateBMI();
+
+// Form submission handler
+document.getElementById('profileForm').addEventListener('submit', function() {
+    const saveBtn = document.getElementById('saveBtn');
+    const saveBtnText = document.getElementById('saveBtnText');
+    const saveSpinner = document.getElementById('saveSpinner');
+    
+    saveBtn.disabled = true;
+    saveBtnText.classList.add('d-none');
+    saveSpinner.classList.remove('d-none');
+});
+
+// Preview recommendations
+function previewRecommendations() {
+    const budget = document.getElementById('budget_range').value;
+    const goals = document.getElementById('health_goals').value;
+    const restrictions = document.getElementById('dietary_restrictions').value;
+    const experience = document.getElementById('cooking_experience').value;
+    
+    const modal = new bootstrap.Modal(document.getElementById('previewModal'));
+    modal.show();
+    
+    // Simulate preview generation
+    setTimeout(() => {
+        let preview = `
+            <div class="alert alert-info">
+                <h6><i data-feather="info" class="me-2"></i>Based on your profile, you might receive:</h6>
+            </div>
+        `;
+        
+        if (budget) {
+            const budgetText = budget.includes('1500-2500') ? 'very budget-friendly' : 
+                             budget.includes('2500-3500') ? 'budget-conscious' : 
+                             budget.includes('3500-4500') ? 'moderate budget' : 'comfortable budget';
+            preview += `
+                <div class="mb-3">
+                    <h6 class="text-primary">Budget-Specific Recommendations</h6>
+                    <p class="small">• ${budgetText} meal suggestions</p>
+                    <p class="small">• Cost-effective shopping tips for Kenyan markets</p>
+                </div>
+            `;
+        }
+        
+        if (goals) {
+            preview += `
+                <div class="mb-3">
+                    <h6 class="text-primary">Goal-Oriented Advice</h6>
+                    <p class="small">• Personalized nutrition tips aligned with your health goals</p>
+                    <p class="small">• Specific food recommendations for optimal results</p>
+                </div>
+            `;
+        }
+        
+        if (experience) {
+            const skillLevel = experience === 'beginner' ? 'simple, no-cook and basic recipes' :
+                              experience === 'intermediate' ? 'moderate complexity recipes' :
+                              'advanced cooking techniques and complex recipes';
+            preview += `
+                <div class="mb-3">
+                    <h6 class="text-primary">Cooking-Level Appropriate</h6>
+                    <p class="small">• ${skillLevel}</p>
+                    <p class="small">• Kitchen equipment suggestions for your skill level</p>
+                </div>
+            `;
+        }
+        
+        preview += `
+            <div class="alert alert-success">
+                <p class="mb-0"><strong>Complete your profile and save to unlock personalized AI recommendations!</strong></p>
+            </div>
+        `;
+        
+        document.getElementById('previewContent').innerHTML = preview;
+        feather.replace();
+    }, 2000);
+}
+</script>
+{% endblock %}

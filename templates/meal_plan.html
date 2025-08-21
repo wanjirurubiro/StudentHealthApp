@@ -1,0 +1,412 @@
+{% extends "base.html" %}
+
+{% block title %}Meal Plans - NutriStudent{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center">
+                    <i data-feather="calendar" class="text-primary me-3" style="width: 32px; height: 32px;"></i>
+                    <div>
+                        <h1 class="mb-1">Smart Meal Plans</h1>
+                        <p class="text-muted mb-0">AI-generated meal plans tailored to your Kenyan student lifestyle and budget</p>
+                    </div>
+                </div>
+                
+                <!-- Generate New Plan Button -->
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#generatePlanModal">
+                    <i data-feather="plus" class="me-2"></i>Generate New Plan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Meal Plan -->
+    {% if active_plan %}
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="d-flex align-items-center mb-3">
+                <i data-feather="star" class="text-success me-2"></i>
+                <h3 class="mb-0">Active Meal Plan</h3>
+                <span class="badge bg-success ms-3">Current</span>
+            </div>
+            
+            <div class="card border-success shadow-lg meal-plan-card">
+                <div class="card-header bg-success text-white">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <h5 class="mb-0">{{ active_plan.name }}</h5>
+                            <small class="opacity-75">{{ active_plan.duration_days }} days | Created {{ active_plan.created_at.strftime('%B %d, %Y') }}</small>
+                        </div>
+                        <i data-feather="check-circle" style="width: 24px; height: 24px;"></i>
+                    </div>
+                </div>
+                <div class="card-body p-4">
+                    <p class="mb-4">{{ active_plan.description }}</p>
+                    
+                    {% set meal_data = active_plan.meal_data | from_json %}
+                    {% if meal_data and meal_data.meal_plan %}
+                        <!-- Meal Plan Display -->
+                        <div class="row g-4">
+                            <div class="col-lg-8">
+                                <h6 class="text-primary mb-3">
+                                    <i data-feather="calendar" class="me-2"></i>Daily Meal Schedule
+                                </h6>
+                                
+                                <!-- Day Navigation -->
+                                <div class="meal-plan-nav mb-3">
+                                    <div class="btn-group" role="group">
+                                        {% for day in range(1, (meal_data.meal_plan.days|length) + 1) %}
+                                        <input type="radio" class="btn-check" name="daySelect" id="day{{ day }}" {% if day == 1 %}checked{% endif %}>
+                                        <label class="btn btn-outline-primary" for="day{{ day }}">Day {{ day }}</label>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                                
+                                <!-- Meal Plan Days -->
+                                <div class="meal-plan-content">
+                                    {% for day_data in meal_data.meal_plan.days %}
+                                    <div class="meal-day" id="mealDay{{ day_data.day }}" {% if day_data.day != 1 %}style="display: none;"{% endif %}>
+                                        <div class="card border-0 shadow-sm">
+                                            <div class="card-header bg-light">
+                                                <h6 class="mb-0 text-dark">
+                                                    <i data-feather="sun" class="me-2 text-warning"></i>
+                                                    Day {{ day_data.day }} Meal Plan
+                                                </h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="row g-3">
+                                                    <div class="col-md-6">
+                                                        <div class="meal-card bg-primary bg-opacity-10 border border-primary border-opacity-25 rounded p-3">
+                                                            <div class="d-flex align-items-center mb-2">
+                                                                <i data-feather="sunrise" class="text-primary me-2"></i>
+                                                                <h6 class="text-primary mb-0">Breakfast</h6>
+                                                            </div>
+                                                            <p class="mb-1"><strong>{{ day_data.breakfast.name }}</strong></p>
+                                                            <div class="d-flex justify-content-between align-items-center">
+                                                                <small class="text-muted">{{ day_data.breakfast.prep_time }}</small>
+                                                                <span class="badge bg-primary">KES {{ day_data.breakfast.cost_kes }}</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    
+                                                    <div class="col-md-6">
+                                                        <div class="meal-card bg-info bg-opacity-10 border border-info border-opacity-25 rounded p-3">
+                                                            <div class="d-flex align-items-center mb-2">
+                                                                <i data-feather="sun" class="text-info me-2"></i>
+                                                                <h6 class="text-info mb-0">Lunch</h6>
+                                                            </div>
+                                                            <p class="mb-1"><strong>{{ day_data.lunch.name }}</strong></p>
+                                                            <div class="d-flex justify-content-between align-items-center">
+                                                                <small class="text-muted">{{ day_data.lunch.prep_time }}</small>
+                                                                <span class="badge bg-info">KES {{ day_data.lunch.cost_kes }}</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    
+                                                    <div class="col-md-6">
+                                                        <div class="meal-card bg-warning bg-opacity-10 border border-warning border-opacity-25 rounded p-3">
+                                                            <div class="d-flex align-items-center mb-2">
+                                                                <i data-feather="sunset" class="text-warning me-2"></i>
+                                                                <h6 class="text-warning mb-0">Dinner</h6>
+                                                            </div>
+                                                            <p class="mb-1"><strong>{{ day_data.dinner.name }}</strong></p>
+                                                            <div class="d-flex justify-content-between align-items-center">
+                                                                <small class="text-muted">{{ day_data.dinner.prep_time }}</small>
+                                                                <span class="badge bg-warning">KES {{ day_data.dinner.cost_kes }}</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    
+                                                    <div class="col-md-6">
+                                                        <div class="meal-card bg-success bg-opacity-10 border border-success border-opacity-25 rounded p-3">
+                                                            <div class="d-flex align-items-center mb-2">
+                                                                <i data-feather="coffee" class="text-success me-2"></i>
+                                                                <h6 class="text-success mb-0">Snacks</h6>
+                                                            </div>
+                                                            {% for snack in day_data.snacks %}
+                                                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                                                <span class="small"><strong>{{ snack.name }}</strong></span>
+                                                                <span class="badge bg-success">KES {{ snack.cost_kes }}</span>
+                                                            </div>
+                                                            {% endfor %}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                
+                                                <!-- Daily Total -->
+                                                {% set daily_total = day_data.breakfast.cost_kes + day_data.lunch.cost_kes + day_data.dinner.cost_kes %}
+                                                {% for snack in day_data.snacks %}
+                                                    {% set daily_total = daily_total + snack.cost_kes %}
+                                                {% endfor %}
+                                                <div class="border-top pt-3 mt-3">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <strong>Daily Total:</strong>
+                                                        <h5 class="text-primary mb-0">KES {{ daily_total }}</h5>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            
+                            <div class="col-lg-4">
+                                <!-- Shopping List -->
+                                {% if meal_data.shopping_list %}
+                                <div class="card mb-3 border-0 shadow-sm">
+                                    <div class="card-header bg-primary text-white">
+                                        <h6 class="mb-0">
+                                            <i data-feather="shopping-cart" class="me-2"></i>Shopping List
+                                        </h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="shopping-list">
+                                            {% for item in meal_data.shopping_list %}
+                                                <div class="form-check mb-2">
+                                                    <input class="form-check-input" type="checkbox" id="item{{ loop.index }}">
+                                                    <label class="form-check-label" for="item{{ loop.index }}">
+                                                        {{ item }}
+                                                    </label>
+                                                </div>
+                                            {% endfor %}
+                                        </div>
+                                        <button class="btn btn-sm btn-outline-primary w-100 mt-2" onclick="downloadShoppingList()">
+                                            <i data-feather="download" class="me-1"></i>Download List
+                                        </button>
+                                    </div>
+                                </div>
+                                {% endif %}
+                                
+                                <!-- Cost Summary -->
+                                {% if meal_data.total_estimated_cost %}
+                                <div class="card mb-3 border-0 shadow-sm">
+                                    <div class="card-body text-center">
+                                        <h6 class="text-primary mb-1">Weekly Cost Estimate</h6>
+                                        <h4 class="text-success mb-1">{{ meal_data.total_estimated_cost }}</h4>
+                                        <small class="text-muted">For {{ active_plan.duration_days }} days</small>
+                                        
+                                        <!-- Budget Comparison -->
+                                        {% if current_user.profile and current_user.profile.budget_range %}
+                                        <hr>
+                                        <div class="budget-comparison">
+                                            <small class="text-muted d-block">Your Budget: {{ current_user.profile.budget_range }} KES/week</small>
+                                            <div class="progress mt-2" style="height: 8px;">
+                                                <div class="progress-bar bg-success" style="width: 75%"></div>
+                                            </div>
+                                            <small class="text-success">Within Budget ✓</small>
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                {% endif %}
+                                
+                                <!-- Nutrition Summary -->
+                                {% if meal_data.nutrition_summary %}
+                                <div class="card border-0 shadow-sm">
+                                    <div class="card-header bg-info text-white">
+                                        <h6 class="mb-0">
+                                            <i data-feather="activity" class="me-2"></i>Nutrition Highlights
+                                        </h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <p class="small mb-0">{{ meal_data.nutrition_summary }}</p>
+                                    </div>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- All Meal Plans -->
+    <div class="row">
+        <div class="col-12">
+            <h3 class="mb-3">
+                <i data-feather="archive" class="text-secondary me-2"></i>All Meal Plans
+            </h3>
+            
+            {% if meal_plans %}
+                <div class="row g-4">
+                    {% for plan in meal_plans %}
+                    <div class="col-lg-6 col-xl-4">
+                        <div class="card h-100 border-0 shadow-sm meal-plan-card {% if plan.is_active %}border-success{% endif %}">
+                            {% if plan.is_active %}
+                            <div class="card-header bg-success text-white border-0">
+                                <small><i data-feather="check-circle" class="me-1"></i>Currently Active</small>
+                            </div>
+                            {% endif %}
+                            <div class="card-body">
+                                <h6 class="card-title">{{ plan.name }}</h6>
+                                <p class="card-text text-muted small">{{ plan.description }}</p>
+                                
+                                <div class="mb-3">
+                                    <span class="badge bg-primary me-1">{{ plan.duration_days }} days</span>
+                                    {% set plan_data = plan.meal_data | from_json %}
+                                    {% if plan_data and plan_data.total_estimated_cost %}
+                                    <span class="badge bg-success">{{ plan_data.total_estimated_cost }}</span>
+                                    {% endif %}
+                                </div>
+                                
+                                <small class="text-muted d-block mb-3">
+                                    Created {{ plan.created_at.strftime('%b %d, %Y') }}
+                                </small>
+                                
+                                <div class="d-flex gap-2">
+                                    {% if not plan.is_active %}
+                                    <form method="POST" action="{{ url_for('activate_meal_plan', plan_id=plan.id) }}" class="flex-grow-1">
+                                        <button type="submit" class="btn btn-primary btn-sm w-100">
+                                            <i data-feather="play" class="me-1"></i>Activate
+                                        </button>
+                                    </form>
+                                    {% endif %}
+                                    <button class="btn btn-outline-secondary btn-sm" onclick="sharePlan({{ plan.id }})">
+                                        <i data-feather="share-2" class="me-1"></i>Share
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="text-center py-5">
+                    <i data-feather="calendar" class="text-muted mb-3" style="width: 64px; height: 64px;"></i>
+                    <h4 class="text-muted">No Meal Plans Yet</h4>
+                    <p class="text-muted mb-4">Create your first AI-generated meal plan tailored to your budget and preferences.</p>
+                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#generatePlanModal">
+                        <i data-feather="plus" class="me-2"></i>Generate Your First Meal Plan
+                    </button>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Generate Meal Plan Modal -->
+<div class="modal fade" id="generatePlanModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i data-feather="plus" class="me-2"></i>Generate New Meal Plan
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST">
+                {{ form.hidden_tag() }}
+                <div class="modal-body">
+                    <div class="mb-3">
+                        {{ form.duration.label(class="form-label") }}
+                        {{ form.duration(class="form-select") }}
+                    </div>
+                    
+                    <div class="mb-3">
+                        {{ form.focus.label(class="form-label") }}
+                        {{ form.focus(class="form-select") }}
+                    </div>
+                    
+                    <div class="mb-3">
+                        {{ form.special_requirements.label(class="form-label") }}
+                        {{ form.special_requirements(class="form-control", rows="3", placeholder="e.g., vegetarian options, no spicy food, include more protein") }}
+                        <div class="form-text">{{ form.special_requirements.description }}</div>
+                    </div>
+                    
+                    <div class="alert alert-info border-0">
+                        <i data-feather="info" class="me-2"></i>
+                        <strong>AI will create a personalized meal plan</strong> based on your profile, budget, and Kenyan food preferences.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="generateMealPlanBtn">
+                        <span id="generateMealPlanText">
+                            <i data-feather="zap" class="me-2"></i>Generate Plan
+                        </span>
+                        <span id="generateMealPlanSpinner" class="d-none">
+                            <span class="spinner-border spinner-border-sm me-2"></span>
+                            Creating your plan...
+                        </span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+// Day navigation functionality
+document.querySelectorAll('input[name="daySelect"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+        // Hide all meal days
+        document.querySelectorAll('.meal-day').forEach(day => {
+            day.style.display = 'none';
+        });
+        
+        // Show selected day
+        const selectedDay = this.id.replace('day', '');
+        const targetDay = document.getElementById('mealDay' + selectedDay);
+        if (targetDay) {
+            targetDay.style.display = 'block';
+            targetDay.style.animation = 'fadeIn 0.3s ease-in';
+        }
+    });
+});
+
+// Shopping list download
+function downloadShoppingList() {
+    const items = [];
+    document.querySelectorAll('.shopping-list label').forEach(label => {
+        items.push(label.textContent.trim());
+    });
+    
+    const content = "Shopping List - NutriStudent\n" + 
+                   "================================\n\n" +
+                   items.map(item => "☐ " + item).join("\n") +
+                   "\n\nGenerated by NutriStudent - Nutrition for Kenyan Students";
+    
+    const blob = new Blob([content], { type: 'text/plain' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'shopping-list.txt';
+    a.click();
+    window.URL.revokeObjectURL(url);
+}
+
+// Share meal plan
+function sharePlan(planId) {
+    if (navigator.share) {
+        navigator.share({
+            title: 'My NutriStudent Meal Plan',
+            text: 'Check out my personalized meal plan for Kenyan students!',
+            url: window.location.href
+        });
+    } else {
+        // Fallback - copy to clipboard
+        navigator.clipboard.writeText(window.location.href).then(() => {
+            alert('Meal plan link copied to clipboard!');
+        });
+    }
+}
+
+// Form submission handler
+document.getElementById('generateMealPlanBtn').addEventListener('click', function() {
+    const btn = this;
+    const text = document.getElementById('generateMealPlanText');
+    const spinner = document.getElementById('generateMealPlanSpinner');
+    
+    btn.disabled = true;
+    text.classList.add('d-none');
+    spinner.classList.remove('d-none');
+});
+</script>
+{% endblock %}

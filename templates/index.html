@@ -1,0 +1,416 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="bg-gradient-primary py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold text-white mb-4 animate-fade-in">
+                    AI-Powered Health & Nutrition for Kenyan Students
+                </h1>
+                <p class="lead text-white-50 mb-4">
+                    Get personalized nutrition recommendations, affordable meal plans, and health advice 
+                    tailored specifically for university student life in Kenya. Budget-friendly, 
+                    practical, and backed by AI technology.
+                </p>
+                <div class="d-flex gap-3 mb-4">
+                    {% if not current_user.is_authenticated %}
+                        <a href="{{ url_for('register') }}" class="btn btn-light btn-lg animate-bounce">
+                            <i data-feather="user-plus" class="me-2"></i>Get Started Free
+                        </a>
+                        <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg">
+                            <i data-feather="log-in" class="me-2"></i>Login
+                        </a>
+                    {% else %}
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-light btn-lg animate-bounce">
+                            <i data-feather="home" class="me-2"></i>Go to Dashboard
+                        </a>
+                        <a href="{{ url_for('recommendations') }}" class="btn btn-outline-light btn-lg">
+                            <i data-feather="zap" class="me-2"></i>Get Recommendations
+                        </a>
+                    {% endif %}
+                </div>
+                
+                <!-- Budget Calculator Preview -->
+                <div class="card bg-dark bg-opacity-50 border-light">
+                    <div class="card-body p-3">
+                        <h6 class="text-light mb-2">
+                            <i data-feather="calculator" class="me-2"></i>Quick Budget Calculator
+                        </h6>
+                        <div class="row g-2">
+                            <div class="col-md-6">
+                                <input type="number" class="form-control form-control-sm" 
+                                       id="weeklyBudget" placeholder="Weekly budget (KES)" value="3500">
+                            </div>
+                            <div class="col-md-6">
+                                <button class="btn btn-sm btn-primary w-100" onclick="calculateMeals()">
+                                    Calculate Meals
+                                </button>
+                            </div>
+                        </div>
+                        <div id="budgetResult" class="mt-2 text-light small"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <div class="position-relative">
+                    <!-- Main Hero Image -->
+                    <img src="https://pixabay.com/get/g0ae126260759da239d3b15576bc30cda3f2b944bbae16d9e53e4018dfc221ea2e6113445ecec192e6425d6071c7c13d419cec9bc54ffcb252d04e8a2c8863f8c_1280.jpg" 
+                         alt="Healthy University Food" 
+                         class="img-fluid rounded-4 shadow-lg animate-float">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Food Image Gallery -->
+<div class="container py-5">
+    <div class="row text-center mb-5">
+        <div class="col-lg-8 mx-auto">
+            <h2 class="display-5 fw-bold mb-3">Healthy Food for Student Life</h2>
+            <p class="lead text-muted">
+                Discover affordable, nutritious meals that fit your student budget and lifestyle
+            </p>
+        </div>
+    </div>
+    
+    <div class="row g-4 mb-5">
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 border-0 shadow food-card">
+                <img src="https://pixabay.com/get/g3fc52e5f513090a25e0cf88130f6fbfc220e3ff2da5c4eb4dae912f31d990b37a18fef528dd55e5ad7b240d91a9ff42c26d772dcc53480e0c9e7a88239174a5d_1280.jpg" 
+                     class="card-img-top" alt="Kenyan Student Meals" style="height: 200px; object-fit: cover;">
+                <div class="card-body text-center">
+                    <h6 class="text-primary">Kenyan Favorites</h6>
+                    <p class="small text-muted mb-0">Traditional meals within student budgets</p>
+                    <div class="badge bg-success mt-2">KES 150-300</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 border-0 shadow food-card">
+                <img src="https://pixabay.com/get/gda264681ecb9cc1f762a2286b31e64126d2405e2da86d22ebcc9dda28fe83f148b4d227b6f4b14c3a4ed37cad01dc76fc72134e8fc52a0852af9768640afa4a0_1280.jpg" 
+                     class="card-img-top" alt="Healthy Snacks" style="height: 200px; object-fit: cover;">
+                <div class="card-body text-center">
+                    <h6 class="text-primary">Healthy Snacks</h6>
+                    <p class="small text-muted mb-0">Quick energy boosters for study sessions</p>
+                    <div class="badge bg-success mt-2">KES 50-120</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 border-0 shadow food-card">
+                <img src="https://pixabay.com/get/g60ce59ccbbef16d16c2d15892c9f4515eaa4908d843ad2b45f3916c84f74d0531e5d3fb717413eed9055cf6e98bc1a9c57c7859a8d7a61df98f6711532380f53_1280.jpg" 
+                     class="card-img-top" alt="University Cafeteria" style="height: 200px; object-fit: cover;">
+                <div class="card-body text-center">
+                    <h6 class="text-primary">Campus Meals</h6>
+                    <p class="small text-muted mb-0">Make smart choices at your university cafeteria</p>
+                    <div class="badge bg-success mt-2">KES 200-400</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 border-0 shadow food-card">
+                <img src="https://pixabay.com/get/g51b03c20f420108d3d5ddec6f45e49362ef78517d0960f3e9b6cbd942b6a5ac44d723783959c1311c2b9b8c0789ac5795d09330930d63c8b2cf1f39d463c0bfa_1280.jpg" 
+                     class="card-img-top" alt="Fresh Vegetables" style="height: 200px; object-fit: cover;">
+                <div class="card-body text-center">
+                    <h6 class="text-primary">Fresh & Local</h6>
+                    <p class="small text-muted mb-0">Market-fresh ingredients for home cooking</p>
+                    <div class="badge bg-success mt-2">KES 100-250</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="container py-5">
+    <div class="row text-center mb-5">
+        <div class="col-lg-8 mx-auto">
+            <h2 class="display-5 fw-bold mb-3">Everything You Need for Healthy Student Living</h2>
+            <p class="lead text-muted">
+                Our AI understands the unique challenges of student life in Kenya and provides practical, 
+                budget-friendly health and nutrition advice.
+            </p>
+        </div>
+    </div>
+    
+    <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm feature-card">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <i data-feather="zap" class="text-primary feature-icon"></i>
+                    </div>
+                    <h5 class="card-title">AI-Powered Recommendations</h5>
+                    <p class="card-text text-muted">
+                        Get personalized nutrition advice based on your profile, dietary restrictions, 
+                        and health goals using advanced AI technology.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm feature-card">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <i data-feather="calendar" class="text-primary feature-icon"></i>
+                    </div>
+                    <h5 class="card-title">Smart Meal Planning</h5>
+                    <p class="card-text text-muted">
+                        Generate weekly meal plans that fit your budget, cooking skills, 
+                        and dorm/apartment kitchen setup.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm feature-card">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <i data-feather="dollar-sign" class="text-primary feature-icon"></i>
+                    </div>
+                    <h5 class="card-title">Kenyan Student Budgets</h5>
+                    <p class="card-text text-muted">
+                        All recommendations consider typical Kenyan student budgets (KES 1,500-6,000/week) 
+                        and provide affordable, healthy eating strategies.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm feature-card">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <i data-feather="clock" class="text-primary feature-icon"></i>
+                    </div>
+                    <h5 class="card-title">Quick & Easy Meals</h5>
+                    <p class="card-text text-muted">
+                        Get suggestions for meals that fit your busy schedule, with quick prep times 
+                        and simple cooking methods perfect for students.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm feature-card">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <i data-feather="bookmark" class="text-primary feature-icon"></i>
+                    </div>
+                    <h5 class="card-title">Track Your Progress</h5>
+                    <p class="card-text text-muted">
+                        Save your favorite recommendations, track your meal plans, 
+                        and build a personal library of healthy choices.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm feature-card">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <i data-feather="users" class="text-primary feature-icon"></i>
+                    </div>
+                    <h5 class="card-title">Kenya-Focused</h5>
+                    <p class="card-text text-muted">
+                        Designed specifically for Kenyan university life, considering local foods, 
+                        dorm living, study stress, and social eating situations.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Budget Breakdown Section -->
+<div class="bg-secondary py-5">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="display-5 fw-bold mb-3">Affordable Nutrition for Every Budget</h2>
+                <p class="lead text-muted">See how you can eat healthy on different student budgets in Kenya</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-primary budget-card">
+                    <div class="card-header bg-primary text-white text-center">
+                        <h5 class="mb-0">Basic Budget</h5>
+                        <div class="display-6 fw-bold">1,500</div>
+                        <small>KES per week</small>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li><i data-feather="check" class="text-success me-2"></i>Ugali & vegetables</li>
+                            <li><i data-feather="check" class="text-success me-2"></i>Rice & beans</li>
+                            <li><i data-feather="check" class="text-success me-2"></i>Eggs & milk</li>
+                            <li><i data-feather="check" class="text-success me-2"></i>Seasonal fruits</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-info budget-card">
+                    <div class="card-header bg-info text-white text-center">
+                        <h5 class="mb-0">Moderate Budget</h5>
+                        <div class="display-6 fw-bold">3,500</div>
+                        <small>KES per week</small>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li><i data-feather="check" class="text-success me-2"></i>Chicken & fish</li>
+                            <li><i data-feather="check" class="text-success me-2"></i>Fresh vegetables daily</li>
+                            <li><i data-feather="check" class="text-success me-2"></i>Whole grains</li>
+                            <li><i data-feather="check" class="text-success me-2"></i>Healthy snacks</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-success budget-card">
+                    <div class="card-header bg-success text-white text-center">
+                        <h5 class="mb-0">Comfortable Budget</h5>
+                        <div class="display-6 fw-bold">5,000</div>
+                        <small>KES per week</small>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li><i data-feather="check" class="text-success me-2"></i>Variety of proteins</li>
+                            <li><i data-feather="check" class="text-success me-2"></i>Organic options</li>
+                            <li><i data-feather="check" class="text-success me-2"></i>Supplements</li>
+                            <li><i data-feather="check" class="text-success me-2"></i>Dining out occasionally</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-warning budget-card">
+                    <div class="card-header bg-warning text-dark text-center">
+                        <h5 class="mb-0">Premium Budget</h5>
+                        <div class="display-6 fw-bold">6,000+</div>
+                        <small>KES per week</small>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li><i data-feather="check" class="text-success me-2"></i>Premium ingredients</li>
+                            <li><i data-feather="check" class="text-success me-2"></i>Meal delivery options</li>
+                            <li><i data-feather="check" class="text-success me-2"></i>Specialty foods</li>
+                            <li><i data-feather="check" class="text-success me-2"></i>Maximum flexibility</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- How It Works Section -->
+<div class="container py-5">
+    <div class="row text-center mb-5">
+        <div class="col-lg-8 mx-auto">
+            <h2 class="display-5 fw-bold mb-3">How It Works</h2>
+            <p class="lead text-muted">Get started in three simple steps</p>
+        </div>
+    </div>
+    
+    <div class="row g-4">
+        <div class="col-md-4 text-center">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h5>Create Your Profile</h5>
+                <p class="text-muted">
+                    Tell us about your dietary preferences, health goals, budget, 
+                    and cooking experience.
+                </p>
+            </div>
+        </div>
+        
+        <div class="col-md-4 text-center">
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h5>Get AI Recommendations</h5>
+                <p class="text-muted">
+                    Our AI analyzes your profile and generates personalized 
+                    nutrition and meal suggestions for Kenyan students.
+                </p>
+            </div>
+        </div>
+        
+        <div class="col-md-4 text-center">
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h5>Live Healthier</h5>
+                <p class="text-muted">
+                    Follow your personalized meal plans and recommendations 
+                    to improve your health and energy while staying within budget.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA Section -->
+<div class="bg-gradient-primary py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="display-5 fw-bold mb-3 text-white">Ready to Start Your Health Journey?</h2>
+                <p class="lead text-white-50 mb-4">
+                    Join thousands of Kenyan students who are already making healthier choices 
+                    with personalized AI recommendations.
+                </p>
+                {% if not current_user.is_authenticated %}
+                    <a href="{{ url_for('register') }}" class="btn btn-light btn-lg me-3">
+                        <i data-feather="arrow-right" class="me-2"></i>Start Now - It's Free
+                    </a>
+                    <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg">
+                        <i data-feather="log-in" class="me-2"></i>Already have an account?
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('recommendations') }}" class="btn btn-light btn-lg">
+                        <i data-feather="zap" class="me-2"></i>Get Your First Recommendations
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function calculateMeals() {
+    const budget = document.getElementById('weeklyBudget').value;
+    const resultDiv = document.getElementById('budgetResult');
+    
+    if (!budget || budget <= 0) {
+        resultDiv.innerHTML = '<span class="text-warning">Please enter a valid budget amount</span>';
+        return;
+    }
+    
+    const dailyBudget = Math.floor(budget / 7);
+    const breakfastBudget = Math.floor(dailyBudget * 0.25);
+    const lunchBudget = Math.floor(dailyBudget * 0.35);
+    const dinnerBudget = Math.floor(dailyBudget * 0.35);
+    const snackBudget = Math.floor(dailyBudget * 0.05);
+    
+    resultDiv.innerHTML = `
+        <strong>Daily Budget: KES ${dailyBudget}</strong><br>
+        Breakfast: KES ${breakfastBudget} | Lunch: KES ${lunchBudget}<br>
+        Dinner: KES ${dinnerBudget} | Snacks: KES ${snackBudget}
+    `;
+}
+</script>
+{% endblock %}

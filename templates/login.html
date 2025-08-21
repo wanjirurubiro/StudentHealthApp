@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Login - NutriStudent{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-lg border-primary">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <div class="login-icon-container mb-3">
+                            <i data-feather="log-in" class="text-primary login-icon"></i>
+                        </div>
+                        <h2 class="text-primary">Welcome Back</h2>
+                        <p class="text-muted">Sign in to your NutriStudent account</p>
+                    </div>
+
+                    <form method="POST" id="loginForm">
+                        {{ form.hidden_tag() }}
+                        
+                        <div class="mb-3">
+                            <div class="input-group">
+                                <span class="input-group-text bg-primary text-white">
+                                    <i data-feather="user" style="width: 16px; height: 16px;"></i>
+                                </span>
+                                {{ form.username(class="form-control form-control-lg" + (" is-invalid" if form.username.errors else ""), placeholder="Enter your username") }}
+                            </div>
+                            {% if form.username.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.username.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="input-group">
+                                <span class="input-group-text bg-primary text-white">
+                                    <i data-feather="lock" style="width: 16px; height: 16px;"></i>
+                                </span>
+                                {{ form.password(class="form-control form-control-lg" + (" is-invalid" if form.password.errors else ""), placeholder="Enter your password") }}
+                                <button class="btn btn-outline-secondary" type="button" onclick="togglePassword()">
+                                    <i data-feather="eye" id="toggleIcon" style="width: 16px; height: 16px;"></i>
+                                </button>
+                            </div>
+                            {% if form.password.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.password.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-primary btn-lg" id="loginBtn">
+                                <span id="loginBtnText">
+                                    <i data-feather="log-in" class="me-2"></i>Sign In
+                                </span>
+                                <span id="loginSpinner" class="d-none">
+                                    <span class="spinner-border spinner-border-sm me-2"></span>
+                                    Signing in...
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="text-center">
+                        <p class="mb-0">Don't have an account? 
+                            <a href="{{ url_for('register') }}" class="text-decoration-none text-primary fw-bold">
+                                Create one here
+                            </a>
+                        </p>
+                        <hr class="my-3">
+                        <small class="text-muted">
+                            <i data-feather="shield" class="me-1" style="width: 14px; height: 14px;"></i>
+                            Your data is secure and encrypted
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function togglePassword() {
+    const passwordField = document.getElementById('password');
+    const toggleIcon = document.getElementById('toggleIcon');
+    
+    if (passwordField.type === 'password') {
+        passwordField.type = 'text';
+        toggleIcon.setAttribute('data-feather', 'eye-off');
+    } else {
+        passwordField.type = 'password';
+        toggleIcon.setAttribute('data-feather', 'eye');
+    }
+    feather.replace();
+}
+
+document.getElementById('loginForm').addEventListener('submit', function() {
+    const loginBtn = document.getElementById('loginBtn');
+    const loginBtnText = document.getElementById('loginBtnText');
+    const loginSpinner = document.getElementById('loginSpinner');
+    
+    loginBtn.disabled = true;
+    loginBtnText.classList.add('d-none');
+    loginSpinner.classList.remove('d-none');
+});
+</script>
+{% endblock %}
