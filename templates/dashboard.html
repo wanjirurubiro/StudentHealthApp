@@ -218,5 +218,186 @@
             </div>
         </div>
     </div>
+
+    
+    <!-- ================= DATASETS SECTION ================= -->
+    <div class="row g-4 mt-4">
+        <div class="col-12"><h3 class="mb-3">📊 Dataset Explorer</h3></div>
+
+        <!-- Kenyan Foods -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-primary text-white"><h6 class="mb-0"><i data-feather="shopping-bag" class="me-2"></i>Kenyan Foods</h6></div>
+                <div class="card-body">
+                    {% if foods %}
+                        <ul class="list-unstyled">
+                            {% for food in foods %}
+                            <li class="mb-2 d-flex justify-content-between">
+                                <span>{{ food.name }}</span>
+                                <small class="text-muted">KES {{ food.price_kes }}</small>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="text-muted small mb-0">No food data loaded</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Recipes -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-success text-white"><h6 class="mb-0"><i data-feather="book-open" class="me-2"></i>Student Recipes</h6></div>
+                <div class="card-body">
+                    {% if recipes %}
+                        <ul class="list-unstyled">
+                            {% for recipe in recipes %}
+                            <li class="mb-3">
+                                <strong>{{ recipe.name }}</strong>
+                                <p class="small text-muted mb-1">{{ recipe.description }}</p>
+                                <small class="text-muted">Prep: {{ recipe.cook_time_minutes }} mins</small>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="text-muted small mb-0">No recipe data loaded</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Universities -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-info text-white"><h6 class="mb-0"><i data-feather="book" class="me-2"></i>Universities</h6></div>
+                <div class="card-body">
+                    {% if universities %}
+                        <ul class="list-unstyled">
+                            {% for uni in universities %}
+                            <li class="mb-2"><strong>{{ uni.name }}</strong><small class="text-muted d-block">{{ uni.location }}</small></li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="text-muted small mb-0">No university data loaded</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Budgets -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-warning text-dark"><h6 class="mb-0"><i data-feather="dollar-sign" class="me-2"></i>Student Budgets</h6></div>
+                <div class="card-body">
+                    {% if budgets %}
+                        <ul class="list-unstyled">
+                            {% for budget in budgets %}
+                            <li class="mb-2"><strong>{{ budget.category }}</strong><small class="text-muted d-block">KES {{ budget.weekly_range_kes.min }}</small></li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="text-muted small mb-0">No budget data loaded</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Nutrition Goals (Accordion) -->
+        <div class="col-lg-12">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-danger text-white"><h6 class="mb-0"><i data-feather="target" class="me-2"></i>Nutrition Goals</h6></div>
+                <div class="card-body">
+                    {% if nutrition_goals %}
+                        <div class="accordion" id="nutritionAccordion">
+                            {% for goal in nutrition_goals.common_student_goals %}
+                            <div class="accordion-item mb-2">
+                                <h2 class="accordion-header" id="heading{{ loop.index }}">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ loop.index }}">
+                                        {{ goal.goal }}
+                                    </button>
+                                </h2>
+                                <div id="collapse{{ loop.index }}" class="accordion-collapse collapse" data-bs-parent="#nutritionAccordion">
+                                    <div class="accordion-body">
+                                        {% for sub in goal.subcategories %}
+                                            <h6>{{ sub.name }}</h6>
+                                            <p class="small text-muted">{{ sub.description }}</p>
+                                            {% if sub.recommended_foods %}
+                                            <p><strong>Recommended Foods:</strong> {{ sub.recommended_foods|join(", ") }}</p>
+                                            {% endif %}
+                                            {% if sub.avoid_foods %}
+                                            <p><strong>Avoid Foods:</strong> {{ sub.avoid_foods|join(", ") }}</p>
+                                            {% endif %}
+                                            {% if sub.student_tips %}
+                                            <p><strong>Tips:</strong> {{ sub.student_tips|join(", ") }}</p>
+                                            {% endif %}
+                                            <hr>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        <h6 class="mt-4">Kenyan-Specific Challenges</h6>
+                        <div class="accordion" id="challengeAccordion">
+                            {% for challenge in nutrition_goals.kenyan_specific_nutrition_challenges %}
+                            <div class="accordion-item mb-2">
+                                <h2 class="accordion-header" id="challengeHeading{{ loop.index }}">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#challengeCollapse{{ loop.index }}">
+                                        {{ challenge.challenge }}
+                                    </button>
+                                </h2>
+                                <div id="challengeCollapse{{ loop.index }}" class="accordion-collapse collapse" data-bs-parent="#challengeAccordion">
+                                    <div class="accordion-body">
+                                        <ul>
+                                            {% for solution in challenge.solutions %}
+                                            <li>{{ solution }}</li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="text-muted small mb-0">No nutrition goals loaded</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Meal Plans -->
+        <div class="col-lg-12">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-secondary text-white"><h6 class="mb-0"><i data-feather="calendar" class="me-2"></i>Meal Plans</h6></div>
+                <div class="card-body">
+                    {% if meal_plans %}
+                        <div class="row">
+                            {% for plan in meal_plans %}
+                        <div class="col-md-6 mb-3">
+                            <div class="border rounded p-3 h-100">
+                            <strong>{{ plan.plan_name or plan.occasion }}</strong>
+                            {% if plan.focus %}
+                            <p class="small text-muted mb-1">Focus: {{ plan.focus }}</p>
+                            {% elif plan.budget_category %}
+                            <p class="small text-muted mb-1">Budget: {{ plan.budget_category }}</p>
+                            {% endif %}
+                            {% if plan.duration %}
+                            <small class="text-muted">Duration: {{ plan.duration }}</small>
+                            {% elif plan.weekly_cost_kes %}
+                            <small class="text-muted">Weekly Cost: KES {{ plan.weekly_cost_kes }}</small>
+                            {% endif %}
+                            </div>
+                        </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="text-muted small mb-0">No meal plan data loaded</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 {% endblock %}

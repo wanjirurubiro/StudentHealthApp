@@ -1,4 +1,3 @@
-/* NutriStudent Custom Styles - Enhanced Dark Theme */
 
 :root {
     --primary-color: #ffffff;
@@ -297,7 +296,7 @@ body::before {
     box-shadow: var(--shadow-medium);
 }
 
-/* Navigation Enhancements */
+/* Navigation */
 .navbar {
     backdrop-filter: blur(10px);
     box-shadow: var(--shadow-light);
@@ -335,7 +334,7 @@ body::before {
     width: 100%;
 }
 
-/* Button Enhancements */
+/* Button */
 .btn {
     border-radius: 8px;
     font-weight: 500;
@@ -381,7 +380,7 @@ body::before {
     padding: 12px 24px;
 }
 
-/* Form Enhancements */
+/* Form */
 .form-control,
 .form-select {
     background: var(--card-bg);
@@ -510,7 +509,7 @@ body::before {
     animation: pulse 2s ease-in-out infinite;
 }
 
-/* Badge Enhancements */
+/* Badge */
 .badge {
     font-weight: 500;
     border-radius: 6px;
@@ -527,7 +526,7 @@ body::before {
     box-shadow: var(--shadow-light);
 }
 
-/* Modal Enhancements */
+/* Modal */
 .modal-content {
     background: var(--card-bg);
     border: 1px solid var(--border-color);
@@ -542,7 +541,7 @@ body::before {
     border-top: 1px solid var(--border-color);
 }
 
-/* Tab Enhancements */
+/* Tab */
 .nav-tabs-dark .nav-link {
     background: transparent;
     border: 1px solid transparent;
@@ -572,7 +571,7 @@ body::before {
     transition: width 1.5s ease-in-out;
 }
 
-/* Alert Enhancements */
+/* Alert */
 .alert {
     border-radius: 8px;
     border: none;
@@ -599,12 +598,12 @@ body::before {
     color: var(--danger-color);
 }
 
-/* Spinner Enhancements */
+/* Spinner */
 .spinner-border {
     animation-duration: 1s;
 }
 
-/* Login/Register Page Enhancements */
+/* Login/Register Page */
 .login-icon-container,
 .register-icon-container {
     width: 80px;
@@ -673,7 +672,7 @@ body::before {
     animation: float 3s ease-in-out infinite;
 }
 
-/* Responsive Enhancements */
+/* Responsive */
 @media (max-width: 768px) {
     .feature-card:hover,
     .food-card:hover,
@@ -703,7 +702,7 @@ body::before {
     }
 }
 
-/* Accessibility Enhancements */
+/* Accessibility */
 @media (prefers-reduced-motion: reduce) {
     * {
         animation-duration: 0.01ms !important;
@@ -753,9 +752,8 @@ body::before {
     }
 }
 
-/* Additional Visual Enhancements for Maximum Attractiveness */
 
-/* Enhanced Dark Background */
+/* Dark Background */
 .bg-gradient-primary {
     background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 25%, #0a0a0a 75%, #000000 100%);
     position: relative;
@@ -782,7 +780,7 @@ body::before {
     50% { opacity: 1; }
 }
 
-/* Enhanced Navigation */
+/* Navigation */
 .navbar-brand {
     font-weight: 700;
     color: var(--light-color);
@@ -802,7 +800,7 @@ body::before {
     transform: translateY(-1px);
 }
 
-/* Enhanced Buttons */
+/* Buttons */
 .btn-primary {
     background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 50%, #0a0a0a 100%);
     border: 1px solid rgba(255, 255, 255, 0.3);
@@ -936,7 +934,7 @@ body::before {
     opacity: 1;
 }
 
-/* Enhanced Card Interactions */
+/* Card Interactions */
 .interactive-card {
     cursor: pointer;
     position: relative;
@@ -1104,7 +1102,7 @@ body::before {
     transform: scale(1.2) rotate(10deg);
 }
 
-/* Enhanced Interactive Elements */
+/* Interactive Elements */
 * {
     cursor: default;
 }
@@ -1117,7 +1115,7 @@ a:hover, button:hover, .btn:hover {
     cursor: pointer !important;
 }
 
-/* Universal Card Enhancements */
+/* Universal Card */
 .card, .food-card, .feature-card, .budget-card, .interactive-card {
     cursor: pointer !important;
     transition: var(--transition);
@@ -1128,7 +1126,7 @@ a:hover, button:hover, .btn:hover {
     cursor: pointer !important;
 }
 
-/* Enhanced Hover States for All Elements */
+/* Hover States for All Elements */
 .badge {
     transition: var(--transition);
     cursor: pointer !important;
@@ -1183,7 +1181,7 @@ a:hover, button:hover, .btn:hover {
     animation: gentlePulse 2s ease-in-out infinite;
 }
 
-/* Enhanced Footer and Navigation */
+/* Footer and Navigation */
 .navbar {
     backdrop-filter: blur(20px);
     background: rgba(10, 10, 10, 0.9) !important;
@@ -1205,7 +1203,7 @@ a:hover, button:hover, .btn:hover {
     cursor: pointer !important;
 }
 
-/* Alert Enhancements */
+/* Alert */
 .alert {
     border-radius: 16px;
     backdrop-filter: blur(15px);
@@ -1215,7 +1213,7 @@ a:hover, button:hover, .btn:hover {
     box-shadow: var(--shadow-subtle);
 }
 
-/* Enhanced Text Colors */
+/* Text Colors */
 .text-muted {
     color: var(--text-muted) !important;
 }
@@ -1224,12 +1222,12 @@ a:hover, button:hover, .btn:hover {
     color: var(--light-color) !important;
 }
 
-/* Smooth Page Transitions */
+/* Page Transitions */
 .container, .card, .navbar {
     animation: fadeInUp 0.6s ease-out;
 }
 
-/* Enhanced Step Cards and Feature Cards */
+/* Step Cards and Feature Cards */
 .step-card, .feature-card {
     cursor: pointer !important;
     transition: var(--transition);

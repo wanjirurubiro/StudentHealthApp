@@ -570,7 +570,7 @@ function exportFavorites() {
 
 function clearAllFavorites() {
     if (confirm('Are you sure you want to remove all favorites? This action cannot be undone.')) {
-        // This would require a backend endpoint to clear all favorites
+    
         alert('Feature coming soon - please remove favorites individually for now.');
     }
 }
@@ -606,7 +606,7 @@ function initializeCharts() {
     }
     
     if (ctx2) {
-        // Simple activity chart - would need more sophisticated date grouping in real implementation
+        // Simple activity chart
         new Chart(ctx2, {
             type: 'line',
             data: {

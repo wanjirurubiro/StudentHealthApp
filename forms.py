@@ -1,6 +1,27 @@
 from flask_wtf import FlaskForm
 from wtforms import StringField, PasswordField, TextAreaField, SelectField, IntegerField, FloatField
 from wtforms.validators import DataRequired, Email, EqualTo, Length, Optional, NumberRange
+from utils.dataset_loader import dataset
+
+# Load university choices from kenyan_universities.json
+universities_data = dataset.universities
+universities_list = []
+if universities_data:
+    public_unis = [(uni['name'], uni['name']) for uni in universities_data.get('public_universities', [])]
+    private_unis = [(uni['name'], uni['name']) for uni in universities_data.get('private_universities', [])]
+    # Create a single sorted list for the dropdown
+    universities_list = [('', 'Select your university...')] + sorted(public_unis + private_unis)
+
+# Load budget choices from student_budgets.json
+budgets_data = dataset.budgets
+budgets_list = []
+if budgets_data:
+    budgets_list = [
+        # The first item is the value stored in the DB, the second is the text shown to the user
+        (cat['category'], f"{cat['category']} (KES {cat['weekly_range_kes']['min']} - {cat['weekly_range_kes']['max']}/week)")
+        for cat in budgets_data.get('budget_categories', [])
+    ]
+    budgets_list.insert(0, ('', 'Select your weekly budget...'))
 
 class LoginForm(FlaskForm):
     username = StringField('Username', validators=[DataRequired()])
@@ -42,7 +63,9 @@ class ProfileForm(FlaskForm):
     ], validators=[Optional()])
     
     # Student info
-    university = StringField('University', validators=[Optional()])
+    university = SelectField('University', choices=universities_list, validators=[Optional()])
+    budget_range = SelectField('Weekly Food Budget (KES)', choices=budgets_list, validators=[Optional()])
+    
     year_of_study = SelectField('Year of Study', choices=[
         ('', 'Select year'),
         ('first_year', 'First Year'),
@@ -50,14 +73,6 @@ class ProfileForm(FlaskForm):
         ('third_year', 'Third Year'),
         ('fourth_year', 'Fourth Year'),
         ('postgraduate', 'Postgraduate')
-    ], validators=[Optional()])
-    budget_range = SelectField('Weekly Food Budget (KES)', choices=[
-        ('', 'Select budget range'),
-        ('1500-2500', 'KES 1,500 - 2,500 (Very Low)'),
-        ('2500-3500', 'KES 2,500 - 3,500 (Low)'),
-        ('3500-4500', 'KES 3,500 - 4,500 (Moderate)'),
-        ('4500-6000', 'KES 4,500 - 6,000 (Comfortable)'),
-        ('6000+', 'KES 6,000+ (High)')
     ], validators=[Optional()])
     cooking_experience = SelectField('Cooking Experience', choices=[
         ('', 'Select experience level'),

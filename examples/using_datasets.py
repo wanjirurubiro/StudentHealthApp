@@ -1,6 +1,5 @@
 """
-Examples of how to use the NutriStudent datasets in the application
-This file demonstrates practical usage of the dataset_loader utility
+How to use the NutriStudent datasets in the application
 """
 
 import sys

@@ -38,7 +38,60 @@
       "description": "Soft flatbread, perfect for wraps or sides",
       "cooking_time_minutes": 25,
       "student_friendly": true
+    },
+    {
+      "name": "Githeri",
+      "category": "staple",
+      "price_kes": 30,
+      "calories_per_100g": 110,
+      "protein_g": 6.0,
+      "carbs_g": 20.0,
+      "fat_g": 1.0,
+      "fiber_g": 5.0,
+      "description": "Mixed maize and beans, nutritious and filling",
+      "cooking_time_minutes": 40,
+      "student_friendly": true
+    },
+    {
+      "name": "Sweet Potatoes",
+      "category": "staple",
+      "price_kes": 84,
+      "calories_per_100g": 86,
+      "protein_g": 1.6,
+      "carbs_g": 20.1,
+      "fat_g": 0.1,
+      "fiber_g": 3.0,
+      "description": "Nutritious root vegetable, high in vitamins",
+      "cooking_time_minutes": 30,
+      "student_friendly": true
+    },
+    {
+      "name": "Bread (White)",
+      "category": "bread",
+      "price_kes": 60,
+      "calories_per_100g": 265,
+      "protein_g": 9.0,
+      "carbs_g": 49.0,
+      "fat_g": 3.2,
+      "fiber_g": 2.7,
+      "description": "Commonly consumed bread, good for sandwiches",
+      "cooking_time_minutes": 0,
+      "student_friendly": true
+    },
+    {
+      "name": "Irish Potatoes",
+      "category": "staple",
+      "price_kes": 100,
+      "calories_per_100g": 77,
+      "protein_g": 2.0,
+      "carbs_g": 17.6,
+      "fat_g": 0.1,
+      "fiber_g": 2.2,
+      "description": "Versatile tuber, used in many dishes",
+      "cooking_time_minutes": 30,
+      "student_friendly": true
     }
+
   ],
   "proteins": [
     {
@@ -92,7 +145,113 @@
       "description": "Local freshwater fish, good protein source",
       "cooking_time_minutes": 20,
       "student_friendly": true
+    },
+    {
+      "name": "Ndengu (Green Grams)",
+      "category": "protein",
+      "price_kes": 195,
+      "calories_per_100g": 116,
+      "protein_g": 7.0,
+      "carbs_g": 20.0,
+      "fat_g": 0.4,
+      "fiber_g": 7.6,
+      "description": "Quick-cooking legume, rich in protein and fiber",
+      "cooking_time_minutes": 30,
+      "student_friendly": true
+
+    },
+    {
+      "name": "Soya Chunks",
+      "category": "protein",
+      "price_kes": 150,
+      "calories_per_100g": 336,
+      "protein_g": 52.0,
+      "carbs_g": 33.0,
+      "fat_g": 1.0,
+      "fiber_g": 12.0,
+      "description": "Meat substitute, high in protein and fiber",
+      "cooking_time_minutes": 20,
+      "student_friendly": true
+    },
+    {
+      "name": "Milk (Fresh)",
+      "category": "protein",
+      "price_kes": 60,
+      "calories_per_100g": 42,
+      "protein_g": 3.4,
+      "carbs_g": 5.0,
+      "fat_g": 1.0,
+      "fiber_g": 0,
+      "description": "Good source of calcium and protein",
+      "cooking_time_minutes": 0,
+      "student_friendly": true
+    },
+    {
+      "name": "Yogurt (Plain)",
+      "category": "protein",
+      "price_kes": 50,
+      "calories_per_100g": 59,
+      "protein_g": 10.0,
+      "carbs_g": 3.6,
+      "fat_g": 0.4,
+      "fiber_g": 0,
+      "description": "Probiotic-rich, good for digestion",
+      "cooking_time_minutes": 0,
+      "student_friendly": true
+    },
+    {
+      "name": "Omena (Dried Fish)",
+      "category": "protein",
+      "price_kes": 150,
+      "calories_per_100g": 290,
+      "protein_g": 62.0,
+      "carbs_g": 0,
+      "fat_g": 2.0,
+      "fiber_g": 0,
+      "description": "Dried small fish, high in protein and calcium",
+      "cooking_time_minutes": 15,
+      "student_friendly": true
+    },
+    {
+      "name": "Beef (Minced)",
+      "category": "protein",
+      "price_kes": 400,
+      "calories_per_100g": 250,
+      "protein_g": 26.0,
+      "carbs_g": 0,
+      "fat_g": 15.0,
+      "fiber_g": 0,
+      "description": "Rich in iron and protein, for occasional meals",
+      "cooking_time_minutes": 25,
+      "student_friendly": false
+    },
+    {
+      "name": "Peas (Fresh)",
+      "category": "protein",
+      "price_kes": 100,
+      "calories_per_100g": 81,
+      "protein_g": 5.4,
+      "carbs_g": 14.5,
+      "fat_g": 0.4,
+      "fiber_g": 5.1,
+      "description": "Good source of plant-based protein and fiber",
+      "cooking_time_minutes": 15,
+      "student_friendly": true
+    },
+    {
+      "name": "Tilapia (Whole)",
+      "category": "protein",
+      "price_kes": 300,
+      "calories_per_100g": 128,
+      "protein_g": 26.2,
+      "carbs_g": 0,
+      "fat_g": 2.7,
+      "fiber_g": 0,
+      "description": "Freshwater fish, rich in protein and omega-3",
+      "cooking_time_minutes": 20,
+      "student_friendly": true
     }
+
   ],
   "vegetables": [
     {
@@ -146,7 +305,60 @@
       "description": "Flavor base for most dishes",
       "cooking_time_minutes": 8,
       "student_friendly": true
+    },
+    {
+      "name": "Carrots",
+      "category": "vegetable",
+      "price_kes": 40,
+      "calories_per_100g": 41,
+      "protein_g": 0.9,
+      "carbs_g": 9.6,
+      "fat_g": 0.2,
+      "fiber_g": 2.8,
+      "description": "Rich in beta-carotene, good for eyesight",
+      "cooking_time_minutes": 10,
+      "student_friendly": true
+    },
+    {
+      "name": "Spinach",
+      "category": "vegetable",
+      "price_kes": 70,
+      "calories_per_100g": 23,
+      "protein_g": 2.9,
+      "carbs_g": 3.6,
+      "fat_g": 0.4,
+      "fiber_g": 2.2,
+      "description": "Leafy green, high in iron and vitamins",
+      "cooking_time_minutes": 5,
+      "student_friendly": true
+    },
+    {
+      "name": "Managu (Black Nightshade)",
+      "category": "vegetable",
+      "price_kes": 30,
+      "calories_per_100g": 35,
+      "protein_g": 3.0,
+      "carbs_g": 7.0,
+      "fat_g": 0.2,
+      "fiber_g": 3.0,
+      "description": "Traditional leafy vegetable, rich in nutrients",
+      "cooking_time_minutes": 15,
+      "student_friendly": true
+    },
+    {
+      "name": "Nduma (Arrowroot)",
+      "category": "vegetable",
+      "price_kes": 90,
+      "calories_per_100g": 97,
+      "protein_g": 2.0,
+      "carbs_g": 23.0,
+      "fat_g": 0.1,
+      "fiber_g": 2.0,
+      "description": "Starchy tuber, good source of energy",
+      "cooking_time_minutes": 30,
+      "student_friendly": true
     }
+
   ],
   "fruits": [
     {
@@ -200,7 +412,218 @@
       "description": "Nutrient-dense fruit, healthy fats",
       "cooking_time_minutes": 0,
       "student_friendly": true
+    },
+    {
+      "name": "Pineapple",
+      "category": "fruit",
+      "price_kes": 20,
+      "calories_per_100g": 50,
+      "protein_g": 0.5,
+      "carbs_g": 13.1,
+      "fat_g": 0.1,
+      "fiber_g": 1.4,
+      "description": "Tropical fruit, rich in vitamin C and manganese",
+      "cooking_time_minutes": 0,
+      "student_friendly": true
+    },
+    {
+      "name": "Papaya",
+      "category": "fruit",
+      "price_kes": 30,
+      "calories_per_100g": 43,
+      "protein_g": 0.5,
+      "carbs_g": 11.0,
+      "fat_g": 0.3,
+      "fiber_g": 1.7,
+      "description": "Soft, sweet fruit, good for digestion",
+      "cooking_time_minutes": 0,
+      "student_friendly": true
+    },
+    {
+      "name": "Watermelon",
+      "category": "fruit",
+      "price_kes": 15,
+      "calories_per_100g": 30,
+      "protein_g": 0.6,
+      "carbs_g": 7.6,
+      "fat_g": 0.2,
+      "fiber_g": 0.4,
+      "description": "Hydrating fruit, low in calories",
+      "cooking_time_minutes": 0,
+      "student_friendly": true
+    },
+    {
+      "name": "Guava",
+      "category": "fruit",
+      "price_kes": 20,
+      "calories_per_100g": 68,
+      "protein_g": 2.6,
+      "carbs_g": 14.3,
+      "fat_g": 1.0,
+      "fiber_g": 5.4,
+      "description": "Rich in vitamin C and dietary fiber",
+      "cooking_time_minutes": 0,
+      "student_friendly": true
+    },
+    {
+      "name": "Passion Fruit",
+      "category": "fruit",
+      "price_kes": 30,
+      "calories_per_100g": 97,
+      "protein_g": 2.2,
+      "carbs_g": 23.4,
+      "fat_g": 0.7,
+      "fiber_g": 10.4,
+      "description": "Tart fruit, high in fiber and vitamins",
+      "cooking_time_minutes": 0,
+      "student_friendly": true
+    },
+    {
+      "name": "Apples",
+      "category": "fruit",
+      "price_kes": 40,
+      "calories_per_100g": 52,
+      "protein_g": 0.3,
+      "carbs_g": 14.0,
+      "fat_g": 0.2,
+      "fiber_g": 2.4,
+      "description": "Common fruit, good source of fiber and vitamin C",
+      "cooking_time_minutes": 0,
+      "student_friendly": true
+    },
+    {
+      "name": "Strawberries",
+      "category": "fruit",
+      "price_kes": 150,
+      "calories_per_100g": 32,
+      "protein_g": 0.7,
+      "carbs_g": 7.7,
+      "fat_g": 0.3,
+      "fiber_g": 2.0,
+      "description": "Rich in antioxidants and vitamin C",
+      "cooking_time_minutes": 0,
+      "student_friendly": true
+    },
+    {
+      "name": "Blueberries",
+      "category": "fruit",
+      "price_kes": 200,
+      "calories_per_100g": 57,
+      "protein_g": 0.7,
+      "carbs_g": 14.5,
+      "fat_g": 0.3,
+      "fiber_g": 2.4,
+      "description": "High in antioxidants, good for brain health",
+      "cooking_time_minutes": 0,
+      "student_friendly": true
+    },
+    {
+      "name": "Ripe Plantains",
+      "category": "fruit",
+      "price_kes": 20,
+      "calories_per_100g": 122,
+      "protein_g": 1.3,
+      "carbs_g": 31.9,
+      "fat_g": 0.4,
+      "fiber_g": 2.3,
+      "description": "Starchy fruit, good source of energy",
+      "cooking_time_minutes": 20,
+      "student_friendly": true
+    },
+    {
+      "name": "Lemons",
+      "category": "fruit",
+      "price_kes": 10,
+      "calories_per_100g": 29,
+      "protein_g": 1.1,
+      "carbs_g": 9.3,
+      "fat_g": 0.3,
+      "fiber_g": 2.8,
+      "description": "Citrus fruit, high in vitamin C",
+      "cooking_time_minutes": 0,
+      "student_friendly": true
+    },
+    {
+      "name": "Tamarillo (Tree Tomato)",
+      "category": "fruit",
+      "price_kes": 50,
+      "calories_per_100g": 31,
+      "protein_g": 1.0,
+      "carbs_g": 7.0,
+      "fat_g": 0.3,
+      "fiber_g": 1.5,
+      "description": "Tangy fruit, rich in vitamins A and C",
+      "cooking_time_minutes": 0,
+      "student_friendly": true
+    },
+    {
+      "name": "Coconut (Fresh)",
+      "category": "fruit",
+      "price_kes": 80,
+      "calories_per_100g": 354,
+      "protein_g": 3.3,
+      "carbs_g": 15.2,
+      "fat_g": 33.5,
+      "fiber_g": 9.0,
+      "description": "High in healthy fats, used in cooking and snacks",
+      "cooking_time_minutes": 0,
+      "student_friendly": true
+    },
+    {
+      "name": "Jackfruit",
+      "category": "fruit",
+      "price_kes": 60,
+      "calories_per_100g": 95,
+      "protein_g": 1.7,
+      "carbs_g": 23.0,
+      "fat_g": 0.6,
+      "fiber_g": 1.5,
+      "description": "Large tropical fruit, rich in vitamins and minerals",
+      "cooking_time_minutes": 0,
+      "student_friendly": true
+    },
+    
+    {
+      "name": "Cherries",
+      "category": "fruit",
+      "price_kes": 250,
+      "calories_per_100g": 63,
+      "protein_g": 1.0,
+      "carbs_g": 16.0,
+      "fat_g": 0.2,
+      "fiber_g": 2.1,
+      "description": "Rich in antioxidants and vitamins",
+      "cooking_time_minutes": 0,
+      "student_friendly": true
+    },
+    {
+      "name": "Peaches",
+      "category": "fruit",
+      "price_kes": 80,
+      "calories_per_100g": 39,
+      "protein_g": 0.9,
+      "carbs_g": 10.0,
+      "fat_g": 0.3,
+      "fiber_g": 1.5,
+      "description": "Juicy fruit, good source of vitamins A and C",
+      "cooking_time_minutes": 0,
+      "student_friendly": true
+    },
+    {
+      "name": "Plums",
+      "category": "fruit",
+      "price_kes": 70,
+      "calories_per_100g": 46,
+      "protein_g": 0.7,
+      "carbs_g": 11.4,
+      "fat_g": 0.3,
+      "fiber_g": 1.4,
+      "description": "Sweet and tart fruit, rich in antioxidants",
+      "cooking_time_minutes": 0,
+      "student_friendly": true
     }
+
+
   ],
   "snacks": [
     {
@@ -228,6 +651,111 @@
       "description": "Traditional fried dough snack",
       "cooking_time_minutes": 20,
       "student_friendly": true
+    },
+    {
+      "name": "Samosa",
+      "category": "snack",
+      "price_kes": 30,
+      "calories_per_100g": 262,
+      "protein_g": 6.0,
+      "carbs_g": 33.0,
+      "fat_g": 12.0,
+      "fiber_g": 2.5,
+      "description": "Savory pastry filled with meat or vegetables",
+      "cooking_time_minutes": 30,
+      "student_friendly": true
+    },
+    {
+      "name": "Fruit Salad",
+      "category": "snack",
+      "price_kes": 40,
+      "calories_per_100g": 50,
+      "protein_g": 0.5,
+      "carbs_g": 13.0,
+      "fat_g": 0.2,
+      "fiber_g": 2.0,
+      "description": "Mix of fresh fruits, refreshing and healthy",
+      "cooking_time_minutes": 10,
+      "student_friendly": true
+    },
+    {
+      "name": "Roasted Maize (Muthokoi)",
+      "category": "snack",
+      "price_kes": 20,
+      "calories_per_100g": 365,
+      "protein_g": 9.4,
+      "carbs_g": 74.3,
+      "fat_g": 4.7,
+      "fiber_g": 7.3,
+      "description": "Popular street snack, high in carbs and fiber",
+      "cooking_time_minutes": 15,
+      "student_friendly": true
+    },
+    {
+      "name": "Chips (French Fries)",
+      "category": "snack",
+      "price_kes": 60,
+      "calories_per_100g": 312,
+      "protein_g": 3.4,
+      "carbs_g": 41.4,
+      "fat_g": 15.0,
+      "fiber_g": 3.8,
+      "description": "Fried potato snack, popular among students",
+      "cooking_time_minutes": 15,
+      "student_friendly": true
+    },
+    {
+      "name": "Yogurt (Flavored)",
+      "category": "snack",
+      "price_kes": 70,
+      "calories_per_100g": 95,
+      "protein_g": 3.5,
+      "carbs_g": 15.0,
+      "fat_g": 1.5,
+      "fiber_g": 0,
+      "description": "Sweetened yogurt, good for digestion",
+      "cooking_time_minutes": 0,
+      "student_friendly": true
+    },
+    {
+      "name": "Nuts Mix",
+      "category": "snack",
+      "price_kes": 150,
+      "calories_per_100g": 607,
+      "protein_g": 20.0,
+      "carbs_g": 21.0,
+      "fat_g": 54.0,
+      "fiber_g": 7.0,
+      "description": "Assorted nuts, high in protein and healthy fats",
+      "cooking_time_minutes": 0,
+      "student_friendly": true
+    },
+    {
+      "name": "Popcorn",
+      "category": "snack",
+      "price_kes": 30,
+      "calories_per_100g": 387,
+      "protein_g": 12.9,
+      "carbs_g": 77.9,
+      "fat_g": 4.5,
+      "fiber_g": 14.5,
+      "description": "Whole grain snack, high in fiber",
+      "cooking_time_minutes": 5,
+      "student_friendly": true
+    },
+    {
+      "name": "Boiled Eggs",
+      "category": "snack",
+      "price_kes": 30,
+      "calories_per_100g": 155,
+      "protein_g": 13.0,
+      "carbs_g": 1.1,
+      "fat_g": 11.0,
+      "fiber_g": 0,
+      "description": "Portable high-protein snack",
+      "cooking_time_minutes": 10,
+      "student_friendly": true
     }
+
   ]
 }

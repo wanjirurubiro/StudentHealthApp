@@ -301,7 +301,7 @@
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
-            <form method="POST">
+            <form method="POST" id="generatePlanForm">
                 {{ form.hidden_tag() }}
                 <div class="modal-body">
                     <div class="mb-3">
@@ -399,11 +399,12 @@ function sharePlan(planId) {
 }
 
 // Form submission handler
-document.getElementById('generateMealPlanBtn').addEventListener('click', function() {
-    const btn = this;
+document.getElementById('generatePlanForm').addEventListener('submit', function() {
+    const btn = document.getElementById('generateMealPlanBtn');
     const text = document.getElementById('generateMealPlanText');
     const spinner = document.getElementById('generateMealPlanSpinner');
     
+    // Disable the button and show the spinner AFTER the form submission has started
     btn.disabled = true;
     text.classList.add('d-none');
     spinner.classList.remove('d-none');
